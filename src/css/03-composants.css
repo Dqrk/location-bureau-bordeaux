@@ -35,6 +35,7 @@
 
 /* ---------- Image et texte ---------- */
 .deux-colonnes{display:grid;grid-template-columns:1fr 1fr;gap:var(--e-8);align-items:center}
+.deux-colonnes>*,.grille>*{min-width:0}
 /* Le slider (photo et contrôles dessous) s'aligne en haut, sur le texte voisin */
 .deux-colonnes:has(.slider){align-items:start}
 @media (min-width:861px){.deux-colonnes:has(.slider) .slider{margin-top:var(--e-6)}} /* haut de la photo au niveau du H2, sous le sur-titre */
@@ -165,11 +166,12 @@ td.prix,th.prix{text-align:right;white-space:nowrap;font-weight:600;color:var(--
 .slider-piste{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;border-radius:var(--rayon-l);scrollbar-width:none;overscroll-behavior-x:contain}
 .slider-piste::-webkit-scrollbar{display:none}
 .slider-piste:focus-visible{outline:3px solid var(--noir);outline-offset:4px}
+.slider-piste{min-width:0}
 .slide{flex:0 0 100%;scroll-snap-align:start;margin:0}
 .slide img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 /* Contrôles sur une ligne, sous la photo : points à gauche, flèches à droite */
 .slider-boutons,.slider-points{display:none}
-.js .slider{display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:var(--e-4)}
+.js .slider{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;row-gap:var(--e-4)}
 .js .slider-piste{grid-column:1/-1}
 .js .slider-points{display:flex;gap:var(--e-1);grid-row:2;grid-column:1}
 .js .slider-boutons{display:flex;gap:var(--e-2);grid-row:2;grid-column:2}

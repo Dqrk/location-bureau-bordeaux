@@ -23,7 +23,7 @@
 .js .heros .intro,.js .bandeau .intro{animation:monte .5s var(--sortie) .12s both}
 .js .heros .btn-groupe,.js .bandeau .meta,.js .heros .points-cles{animation:monte .5s var(--sortie) .2s both}
 .heros .conteneur,.bandeau .conteneur{width:100%}
-.heros h1,.bandeau h1{position:relative;display:inline-block;max-width:24ch;margin:0 auto var(--e-6);padding:.45em .9em;color:#fff;font-size:var(--t-h1);line-height:var(--lh-titre)}
+.heros h1,.bandeau h1{position:relative;display:inline-block;max-width:min(24ch,100%);overflow-wrap:break-word;hyphens:manual;margin:0 auto var(--e-6);padding:.45em .9em;color:#fff;font-size:var(--t-h1);line-height:var(--lh-titre)}
 .heros h1::before,.heros h1::after,.bandeau h1::before,.bandeau h1::after{content:"";position:absolute;height:2px;width:100%;background:#fff;transition:width .85s ease .25s}
 .heros h1::before,.bandeau h1::before{top:0;left:0}
 .heros h1::after,.bandeau h1::after{bottom:0;right:0}

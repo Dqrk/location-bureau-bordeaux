@@ -1,0 +1,26 @@
+# Supervision du site en production : toutes les heures, accueil, contact, en-têtes de sécurité,
+# compression et cache (verifier_site.py --rapide), et chaque lundi la vérification complète
+# (toutes les pages du sitemap, redirections de l'ancien site, page 404).
+# Un échec envoie l'e-mail d'échec de GitHub Actions aux personnes qui suivent le dépôt.
+# Active dès que la variable de dépôt SITE_URL est définie (Settings > Secrets and variables > Actions > Variables).
+name: Supervision
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+jobs:
+  verifier:
+    if: vars.SITE_URL != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Vérification rapide
+        run: python3 scripts/verifier_site.py "${{ vars.SITE_URL }}" --rapide
+      - name: Vérification complète (lundi, ou lancement manuel)
+        run: |
+          if [ "$(date -u +%u%H)" = "107" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python3 scripts/verifier_site.py "${{ vars.SITE_URL }}"
+          fi

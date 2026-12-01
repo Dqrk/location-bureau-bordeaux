@@ -1,6 +1,9 @@
-# Contrôle à chaque push et pull request : le site se construit, les garde-fous du build passent
-# (jetons non remplacés, « [à compléter] », liens internes, longueurs title/description),
-# le HTML est valide et site/ correspond exactement au build (préprod à jour).
+# Contrôle à chaque push et pull request :
+# 1. build (garde-fous : jetons, « [à compléter] », liens internes, longueurs title/description)
+# 2. tests unitaires du générateur et du site construit
+# 3. validation HTML
+# 4. tests navigateur : formulaire (succès et échecs), CSP, axe-core WCAG 2.2 AA,
+#    débordements (police à 150 %), carrousel différé, focus clavier, rendu sans JavaScript
 name: Contrôle du site
 on:
   push:
@@ -14,10 +17,20 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - name: Build et vérification de site/
-        run: python3 scripts/maj_preprod.py --verifier
+      - name: Build
+        run: python3 build.py
+      - name: Tests du générateur
+        run: python3 -m unittest discover -s tests -v
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+          cache: npm
+      - run: npm ci
       - name: Validation HTML
-        run: npx --yes html-validate@11 "dist/prod/*.html" "dist/prod/*/index.html"
+        run: npm run test:html
+      - run: npx playwright install --with-deps chromium
+      - name: Tests navigateur
+        run: |
+          python3 tests/serveur.py 8772 &
+          sleep 1
+          npm run test:navigateur

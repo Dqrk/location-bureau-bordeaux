@@ -71,6 +71,8 @@
 @media (min-width:960px){.pied-haut{grid-template-columns:1.35fr 1fr}}
 .pied-titre{color:#fff;font-family:var(--police-titre);font-weight:600;line-height:var(--lh-titre);letter-spacing:-.015em;font-size:var(--t-h3);margin:0 0 var(--e-4)}
 .trouver-grille{display:grid;gap:var(--e-6) var(--e-8)}
+.pied-haut>*,.trouver-grille>*{min-width:0}
+.trouver dd,.trouver address{overflow-wrap:anywhere}
 @media (min-width:620px){.trouver-grille{grid-template-columns:1fr 1fr}}
 .trouver .lieu{color:#fff;font-weight:600;display:block}
 .trouver dl{margin:var(--e-4) 0 0;display:grid;grid-template-columns:auto 1fr;gap:var(--e-1) var(--e-4)}
@@ -99,7 +101,8 @@
 .pied-guide li a:hover::after{color:#fff;transform:translateX(3px)}
 .pied-guide .tous{display:inline-block;margin-top:var(--e-4)}
 /* Navigation et ligne légale */
-.pied-nav{display:grid;gap:var(--e-6);padding:var(--e-7) 0;border-top:1px solid rgba(255,255,255,.15);grid-template-columns:repeat(2,1fr)}
+.pied-nav{display:grid;gap:var(--e-6);padding:var(--e-7) 0;border-top:1px solid rgba(255,255,255,.15);grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:24em){.pied-nav{grid-template-columns:1fr}}
 @media (min-width:800px){.pied-nav{grid-template-columns:repeat(3,1fr)}}
 .pied-nav .titre-pied{color:rgba(255,255,255,.6);font-size:var(--t-mini);margin:0 0 var(--e-3)}
 .pied-nav ul{display:grid;gap:var(--e-1)}

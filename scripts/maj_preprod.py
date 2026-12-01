@@ -3,20 +3,21 @@
 Usage : python3 scripts/maj_preprod.py          met à jour site/
         python3 scripts/maj_preprod.py --verifier  échoue si site/ n'est pas à jour (utilisé par la CI)
 
-Le dossier site/ = dist/prod + la configuration propre à la préprod (_headers, _redirects, robots.txt),
+Le dossier site/ = dist/prod + la configuration Netlify générée par le build (dist/netlify : _headers, _redirects),
+en-têtes et redirections issus de la même source que le .htaccess de prod (generateur/config.py),
 avec une double barrière contre l'indexation : en-tête X-Robots-Tag (Netlify) et balise robots noindex dans chaque page.
 """
 import os, re, shutil, subprocess, sys, filecmp, tempfile
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CONFIG_PREPROD = ("_headers", "_redirects", "robots.txt")
+CONFIG_PREPROD = ("_headers", "_redirects")
 
 def construire(cible):
     subprocess.run([sys.executable, os.path.join(RACINE, "build.py")], check=True, cwd=RACINE)
     prod = os.path.join(RACINE, "dist", "prod")
     shutil.copytree(prod, cible, ignore=shutil.ignore_patterns(".htaccess"))
     for f in CONFIG_PREPROD:
-        shutil.copy(os.path.join(RACINE, "config", "preprod", f), os.path.join(cible, f))
+        shutil.copy(os.path.join(RACINE, "dist", "netlify", f), os.path.join(cible, f))
     for dossier, _, fichiers in os.walk(cible):
         for nom in fichiers:
             if nom.endswith(".html"):

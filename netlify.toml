@@ -1,5 +1,9 @@
+# Préprod : Netlify construit le site lui-même à chaque push sur main (plus de dossier site/ commité).
+# Même générateur et même configuration que la prod : scripts/maj_preprod.py ajoute le noindex
+# et la config Netlify générée (en-têtes, CSP, redirections) depuis generateur/config.py.
 [build]
+  command = "pip install -r requirements.txt && python3 scripts/maj_preprod.py"
   publish = "site"
-  command = ""
 
-# Préprod : branche main, protégée par noindex (voir site/_headers et site/robots.txt)
+[build.environment]
+  PYTHON_VERSION = "3.12"

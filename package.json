@@ -1,0 +1,14 @@
+{
+  "name": "location-bureau-bordeaux",
+  "private": true,
+  "description": "Outillage de test du site (le site lui-même est généré en Python : build.py)",
+  "scripts": {
+    "test:navigateur": "node tests/navigateur.js",
+    "test:html": "html-validate \"dist/prod/*.html\" \"dist/prod/*/index.html\""
+  },
+  "devDependencies": {
+    "axe-core": "4.14.0",
+    "html-validate": "11.18.0",
+    "playwright": "1.63.0"
+  }
+}
