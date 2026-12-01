@@ -16,7 +16,7 @@ def jsonld_org(abs_url):
         "hasMap": "https://www.google.com/maps/search/?api=1&query=9+rue+Andr%C3%A9+Darbon+33300+Bordeaux",
         "@id": DOMAINE + "/#organisation",
         "name": NOM,
-        "alternateName": [MARQUE, "Chartrons Business Center"],
+        "alternateName": "Chartrons Business Center",
         "description": "Location de bureaux équipés, coworking et salles de réunion dans un open space de 700 m² au cœur du quartier des Chartrons à Bordeaux.",
         "url": DOMAINE + "/",
         "telephone": TEL_INTL,
@@ -46,10 +46,9 @@ page(slug="", nav="Accueil",
      corps="""
 <section class="section">
   <div class="conteneur">
-    <div class="en-tete-section centre">
-      <span class="etiquette">Nos espaces</span>
-      <h2>Quatre façons de travailler aux Chartrons</h2>
-      <p class="intro">Un poste fixe pour votre équipe, un bureau en coworking pour un indépendant, un poste en flex office pour une journée, ou une salle de réunion : le Chartrons Business Center s'adapte à votre rythme.</p>
+    <div class="en-tete-section">
+      <h2>Trois façons de travailler aux Chartrons</h2>
+      <p class="intro">Un poste fixe pour votre équipe, un bureau en coworking pour un indépendant ou une salle de réunion le temps d'un rendez-vous. Et pour quelques jours par mois, le flex office.</p>
     </div>
     <div class="grille grille-3">
       <article class="carte carte-photo"><div class="carte-visuel">{photo:bureau:Postes de travail équipés face aux fenêtres de l'open space}</div><h3><a class="carte-lien" href="{u:location-bureaux-bordeaux}">Bureaux équipés</a></h3><p>Un poste de travail neuf de 160 × 80 cm, un fauteuil ergonomique, la fibre et les salles de réunion incluses. Pour une personne ou une équipe de dix.</p><span class="lien" aria-hidden="true">Voir les bureaux</span></article>
@@ -74,27 +73,27 @@ page(slug="", nav="Accueil",
         <li>Proche de tous commerces : restaurants, cafés et services du quartier des Chartrons</li>
         <li>Écoles de commerce et d'informatique à proximité pour recruter stagiaires et alternants</li>
       </ul>
-      <div class="btn-groupe"><a class="btn" href="{u:chartrons-business-center}">Découvrir le lieu et l'accès</a></div>
+      <p class="suite-section"><a class="lien-fleche" href="{u:chartrons-business-center}">Découvrir le lieu et l'accès</a></p>
     </div>
   </div>
 </section>
 
 <section class="section">
   <div class="conteneur">
-    <div class="en-tete-section centre"><span class="etiquette">Services inclus</span><h2>L'essentiel est compris dans le loyer</h2><p class="intro">Le prix d'un poste couvre le mobilier, la connexion, les salles de réunion, le scan et l'espace de vie. Seuls le parking, la téléphonie fixe et les impressions sont facturés en plus, à l'usage.</p></div>
+    <div class="en-tete-section"><h2>L'essentiel est compris dans le loyer</h2><p class="intro">Le prix d'un poste couvre le mobilier, la connexion, les salles de réunion, le scan et l'espace de vie. Seuls le parking, la téléphonie fixe et les impressions sont facturés en plus, à l'usage.</p></div>
     <div class="grille grille-4">
       <div class="carte"><div class="icone">{fibre}</div><h3>Fibre optique illimitée</h3><p>Connexion très haut débit par fibre, doublée d'une ligne ADSL de secours et du Wi-Fi dans tout l'espace.</p></div>
       <div class="carte"><div class="icone">{reunion}</div><h3>Salles de réunion incluses</h3><p>Six salles de réunion et trois cabines d'appel, de la cabine à la grande salle, se réservent en ligne, sans frais.</p></div>
       <div class="carte"><div class="icone">{impression}</div><h3>Impression et scan</h3><p>Imprimante haute définition partagée et scan vers e-mail gratuit. Impressions facturées à la page.</p></div>
       <div class="carte"><div class="icone">{cafe}</div><h3>Espace détente</h3><p>Salle de vie avec babyfoot, café à volonté et panière de fruits : l'endroit où l'on se croise, le midi et entre deux dossiers.</p></div>
     </div>
-    <div class="btn-groupe btn-centre"><a class="btn btn-secondaire" href="{u:services}">Voir tous les services</a></div>
+    <p class="suite-section"><a class="lien-fleche" href="{u:services}">Voir tous les services</a></p>
   </div>
 </section>
 
 <section class="section section-gris">
   <div class="conteneur">
-    <div class="en-tete-section centre"><span class="etiquette">Tarifs</span><h2>Des tarifs simples et dégressifs</h2><p class="intro">Un seul tarif par poste de travail équipé en open space, dégressif à partir du deuxième poste. Pas de frais de dossier, pas de surprise.</p></div>
+    <div class="en-tete-section"><h2>Des tarifs simples et dégressifs</h2><p class="intro">Un seul tarif par poste de travail équipé en open space, dégressif à partir du deuxième poste. Pas de frais de dossier, pas de surprise.</p></div>
     <div class="grille grille-3">
       <div class="tarif"><h3>Premier poste</h3><p class="prix">350 € <small>HT</small></p><p class="unite">par mois, poste de travail équipé</p><ul class="liste-coches"><li>Bureau 160 × 80 cm et fauteuil ergonomique</li><li>Fibre, Wi-Fi et scan vers e-mail</li><li>Salles de réunion et espace détente</li></ul><a class="btn" href="{u:contact}?besoin=coworking">Demander un devis</a></div>
       <div class="tarif mis-en-avant"><span class="badge">Équipes</span><h3>Postes supplémentaires</h3><p class="prix">300 € <small>HT</small></p><p class="unite">par mois et par poste, dès le deuxième</p><ul class="liste-coches"><li>Mêmes prestations que le premier poste</li><li>Postes regroupés pour votre équipe</li><li>Idéal de 2 à 10 collaborateurs</li></ul><a class="btn" href="{u:contact}?besoin=equipe">Installer mon équipe</a></div>
@@ -105,19 +104,19 @@ page(slug="", nav="Accueil",
 
 <section class="section">
   <div class="conteneur">
-    <div class="en-tete-section centre"><span class="etiquette">Témoignages</span><h2>Ils travaillent aux Chartrons et en parlent</h2></div>
+    <div class="en-tete-section"><h2>Ils travaillent aux Chartrons et en parlent</h2></div>
     <div class="grille grille-3">
       {temoignages:3}
     </div>
-    <div class="btn-groupe btn-centre"><a class="btn btn-secondaire" href="{u:temoignages}">Lire tous les témoignages</a></div>
+    <p class="suite-section"><a class="lien-fleche" href="{u:temoignages}">Lire tous les témoignages</a></p>
   </div>
 </section>
 
 <section class="section section-gris">
   <div class="conteneur">
-    <div class="en-tete-section centre"><span class="etiquette">Questions fréquentes</span><h2>Avant de venir visiter</h2></div>
+    <div class="en-tete-section"><span class="etiquette">Questions fréquentes</span><h2>Avant de venir visiter</h2></div>
     <div class="faq">{faq:accueil}</div>
-    <div class="btn-groupe btn-centre"><a class="btn btn-secondaire" href="{u:faq}">Toutes les questions fréquentes</a></div>
+    <p class="suite-section"><a class="lien-fleche" href="{u:faq}">Toutes les questions fréquentes</a></p>
   </div>
 </section>
 
@@ -133,14 +132,14 @@ page(slug="location-bureaux-bordeaux", nav="Bureaux",
      title="Bureaux équipés à Bordeaux Chartrons dès 350 € HT",
      description="Poste de travail équipé aux Chartrons : bureau neuf, fauteuil ergonomique, fibre et salles de réunion incluses, de 1 à 10 personnes. Demandez un devis.",
      h1="Location de bureaux équipés à Bordeaux, aux Chartrons",
-     chapo="Un poste de travail prêt à l'emploi dans un open space de 700 m², avec tout ce qu'il faut pour travailler dès le premier jour : mobilier neuf, fibre optique, salles de réunion et espace détente inclus. Tarifs 2026 : premier poste à 350 € HT par mois, postes suivants à 300 € HT.",
+     chapo="Des postes de travail regroupés en open space (pas de bureau fermé), prêts à l'emploi dans 700 m², avec tout ce qu'il faut pour travailler dès le premier jour : mobilier neuf, fibre optique, salles de réunion et espace détente inclus. Tarifs 2026 : premier poste à 350 € HT par mois, postes suivants à 300 € HT.",
      corps="""
 <section class="section">
   <div class="conteneur deux-colonnes">
     <div>
       <span class="etiquette">Le poste de travail</span>
       <h2>Qu'est-ce qui est compris dans un bureau équipé ?</h2>
-      <p>Chaque poste de travail loué au Chartrons Business Center comprend un bureau neuf de 160 × 80 cm avec cloison de courtoisie, un fauteuil ergonomique synchrone réglable (dossier, assise, accoudoirs) et un emplacement dans l'open space lumineux du troisième étage. La connexion internet très haut débit, le scan vers e-mail et l'accès aux salles de réunion sont inclus dans le loyer ; les impressions sont facturées à la page.</p>
+      <p>Chaque poste de travail loué au Chartrons Business Center comprend un bureau neuf de 160 × 80 cm avec cloison de courtoisie, un fauteuil ergonomique synchrone réglable (dossier, assise, accoudoirs) et un emplacement dans l'open space lumineux du troisième étage. La connexion internet très haut débit, le scan vers e-mail et l'accès aux salles de réunion sont inclus dans le loyer ; les impressions sont facturées à la page. Le détail est sur la page <a href="{u:services}">services inclus</a>, et les résidents en parlent dans leurs <a href="{u:temoignages}">témoignages</a>.</p>
       <ul class="liste-coches">
         <li>Bureau 160 × 80 cm neuf avec cloison de courtoisie</li>
         <li>Fauteuil ergonomique synchrone, dossier et accoudoirs réglables</li>
@@ -172,12 +171,12 @@ page(slug="location-bureaux-bordeaux", nav="Bureaux",
       <caption>Comparaison entre un poste équipé au Chartrons Business Center et une location de bureaux classique</caption>
       <thead><tr><th scope="col">Critère</th><th scope="col">Poste équipé aux Chartrons</th><th scope="col">Bail commercial classique</th></tr></thead>
       <tbody>
-        <tr><td data-label="Critère">Engagement</td><td data-label="Chartrons">Mensuel, un poste à la fois</td><td data-label="Bail">Bail 3-6-9 ans, dépôt de garantie</td></tr>
-        <tr><td data-label="Critère">Mobilier et installation</td><td data-label="Chartrons">Inclus, prêt le jour de l'arrivée</td><td data-label="Bail">À acheter, à installer, à assurer</td></tr>
-        <tr><td data-label="Critère">Internet et téléphonie</td><td data-label="Chartrons">Fibre incluse, ligne fixe en option</td><td data-label="Bail">Abonnement, délai de raccordement</td></tr>
-        <tr><td data-label="Critère">Salles de réunion</td><td data-label="Chartrons">Six salles et trois cabines incluses</td><td data-label="Bail">Surface à louer et à équiper</td></tr>
-        <tr><td data-label="Critère">Charges, ménage, énergie</td><td data-label="Chartrons">Comprises dans le loyer</td><td data-label="Bail">En plus du loyer</td></tr>
-        <tr><td data-label="Critère">Évolution de l'équipe</td><td data-label="Chartrons">Un poste de plus en quelques jours</td><td data-label="Bail">Déménagement ou sous-location</td></tr>
+        <tr><td data-label="Critère">Engagement</td><td data-label="Poste équipé aux Chartrons">Mensuel, un poste à la fois</td><td data-label="Bail commercial classique">Bail 3-6-9 ans, dépôt de garantie</td></tr>
+        <tr><td data-label="Critère">Mobilier et installation</td><td data-label="Poste équipé aux Chartrons">Inclus, prêt le jour de l'arrivée</td><td data-label="Bail commercial classique">À acheter, à installer, à assurer</td></tr>
+        <tr><td data-label="Critère">Internet et téléphonie</td><td data-label="Poste équipé aux Chartrons">Fibre incluse, ligne fixe en option</td><td data-label="Bail commercial classique">Abonnement, délai de raccordement</td></tr>
+        <tr><td data-label="Critère">Salles de réunion</td><td data-label="Poste équipé aux Chartrons">Six salles et trois cabines incluses</td><td data-label="Bail commercial classique">Surface à louer et à équiper</td></tr>
+        <tr><td data-label="Critère">Charges, ménage, énergie</td><td data-label="Poste équipé aux Chartrons">Comprises dans le loyer</td><td data-label="Bail commercial classique">En plus du loyer</td></tr>
+        <tr><td data-label="Critère">Évolution de l'équipe</td><td data-label="Poste équipé aux Chartrons">Un poste de plus en quelques jours</td><td data-label="Bail commercial classique">Déménagement ou sous-location</td></tr>
       </tbody>
     </table>
   </div>
@@ -248,20 +247,20 @@ page(slug="coworking-bordeaux-chartrons", nav="Coworking",
 
 <section class="section" id="flex-office">
   <div class="conteneur">
-    <div class="en-tete-section"><span class="etiquette">Flex office</span><h2>Le flex office à la demande : un poste quand vous en avez besoin</h2><p class="intro">Vous travaillez surtout chez vous ou en déplacement, mais vous avez besoin d'un vrai bureau de temps en temps ? Le flex office à la demande vous donne accès à un poste équipé en open space, à la demi-journée ou à la journée, ponctuellement ou quelques jours par mois, sans engagement de durée.</p></div>
+    <div class="en-tete-section"><h2>Le flex office à la demande : un poste quand vous en avez besoin</h2><p class="intro">Vous travaillez surtout chez vous ou en déplacement, mais vous avez besoin d'un vrai bureau de temps en temps ? Le flex office à la demande vous donne accès à un poste équipé en open space, à la demi-journée ou à la journée, ponctuellement ou quelques jours par mois, sans engagement de durée.</p></div>
     <div class="grille grille-3">
       <div class="carte"><div class="icone">{bureau}</div><h3>Un poste prêt à l'emploi</h3><p>Vous arrivez avec votre ordinateur, vous repartez le soir. Bureau, fauteuil ergonomique, fibre et Wi-Fi, impression et espace détente : tout est là.</p></div>
       <div class="carte"><div class="icone">{cowork}</div><h3>Sans engagement</h3><p>Pas de bail, pas de mois minimum. Vous réservez une demi-journée, une journée ou quelques jours par mois, selon votre activité du moment.</p></div>
       <div class="carte"><div class="icone">{cafe}</div><h3>Pour qui ?</h3><p>Indépendants en télétravail, consultants de passage à Bordeaux, salariés en déplacement, équipes qui se retrouvent un jour par semaine. Le flex office complète le poste fixe, il ne le remplace pas.</p></div>
     </div>
-    <p class="espace-haut">Les tarifs du flex office sont communiqués sur demande, selon le nombre de jours. <a href="{u:contact}?besoin=flex">Demandez vos dates</a> et nous vous confirmons la disponibilité dans la journée.</p>
+    <p class="espace-haut">Les tarifs du flex office sont communiqués sur demande, selon le nombre de jours. <a href="{u:contact}?besoin=flex">Demandez vos dates</a> et nous vous confirmons la disponibilité. {promesse} Tout ce qui est inclus pour les résidents figure sur la page <a href="{u:services}">services</a>.</p>
   </div>
 </section>
 
 <section class="section section-gris">
   <div class="conteneur">
-    <div class="en-tete-section"><span class="etiquette">Tarif</span><h2>Combien coûte un poste en coworking aux Chartrons ?</h2><p class="intro">Le poste de coworking est facturé 350 € HT par mois, charges, fibre, salles de réunion et espace détente compris. À partir du deuxième poste, chaque poste supplémentaire revient à 300 € HT par mois. Une place de parking couvert s'ajoute en option pour 130 € HT par mois.</p></div>
-    <div class="btn-groupe"><a class="btn" href="{u:tarifs}">Voir tous les tarifs</a><a class="btn btn-secondaire" href="{u:location-bureaux-bordeaux}">Voir les bureaux pour les équipes</a></div>
+    <div class="en-tete-section"><h2>Combien coûte un poste en coworking aux Chartrons ?</h2><p class="intro">Le poste de coworking est facturé 350 € HT par mois, charges, fibre, salles de réunion et espace détente compris. À partir du deuxième poste, chaque poste supplémentaire revient à 300 € HT par mois. Une place de parking couvert s'ajoute en option pour 130 € HT par mois.</p></div>
+    <div class="btn-groupe"><a class="btn btn-secondaire" href="{u:tarifs}">Voir tous les tarifs</a><a class="lien-fleche" href="{u:location-bureaux-bordeaux}">Voir les bureaux pour les équipes</a></div>
   </div>
 </section>
 
@@ -279,6 +278,8 @@ page(slug="salles-de-reunion-bordeaux", nav="Salles de réunion",
      title="Salles de réunion à Bordeaux Chartrons, de 1 à 10 personnes",
      description="Six salles de réunion de 2 à 10 personnes et trois cabines d'appel aux Chartrons, à Bordeaux, réservables en ligne. Incluses pour les résidents.",
      h1="Salles de réunion à Bordeaux, aux Chartrons",
+     actions=[("Demander une salle", "salle", None), ("Voir les tarifs", None, "tarifs")],
+     cta=("Réserver une salle pour votre réunion", "Indiquez la date, la durée et le nombre de participants : nous vous confirmons la disponibilité et le tarif.", "Demander une salle", "salle"),
      chapo="Six salles de réunion, de la petite salle de 2 personnes à la grande salle d'une dizaine de places, et trois cabines d'appel, toutes réservables en ligne. Elles sont incluses pour les résidents ; les entreprises extérieures peuvent les louer sur demande.",
      corps="""
 <section class="section">
@@ -300,7 +301,7 @@ page(slug="salles-de-reunion-bordeaux", nav="Salles de réunion",
       <h2>Comment réserver une salle de réunion ?</h2>
       <p><strong>Vous êtes résident</strong> (poste de bureau ou coworking) : toutes les salles, grande salle comprise, sont incluses dans votre loyer et se réservent en ligne, sans frais.</p>
       <p>Avant de réserver, parcourez notre <a href="{u:guide-louer-salle-de-reunion-bordeaux}">check-list pour louer une salle de réunion à Bordeaux</a>.</p>
-      <p><strong>Vous n'êtes pas résident</strong> : contactez-nous par téléphone au <a href="tel:{tel_intl}">{tel}</a> ou via le <a href="{u:contact}?besoin=salle">formulaire</a> en précisant la date, la durée et le nombre de participants. Nous vous confirmons la disponibilité et le tarif dans la journée.</p>
+      <p><strong>Vous n'êtes pas résident</strong> : contactez-nous par téléphone au <a href="tel:{tel_intl}">{tel}</a> ou via le <a href="{u:contact}?besoin=salle">formulaire</a> en précisant la date, la durée et le nombre de participants. {promesse}</p>
       <ul class="liste-coches">
         <li>Accès au bâtiment sécurisé, ascenseur et accès PMR</li>
         <li>Parking couvert sur demande pour vos participants</li>
@@ -309,6 +310,17 @@ page(slug="salles-de-reunion-bordeaux", nav="Salles de réunion",
       </ul>
     </div>
     <div class="visuel">{v:Salle de réunion en configuration présentation:2}</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="conteneur">
+    <div class="en-tete-section"><h2>Les salles en photos</h2></div>
+    <div class="grille grille-3">
+      <figure class="carte carte-photo"><div class="carte-visuel">{photo:grande-salle:Grande table de réunion dans un espace lumineux}</div><figcaption class="meta-carte">Grande salle, une dizaine de places</figcaption></figure>
+      <figure class="carte carte-photo"><div class="carte-visuel">{photo:salle-1:Salle de réunion vitrée aux parois jaunes donnant sur l'open space}</div><figcaption class="meta-carte">Salle de 4 à 6 personnes</figcaption></figure>
+      <figure class="carte carte-photo"><div class="carte-visuel">{photo:salle-box:Cabine vitrée pour les appels, avec une personne qui travaille}</div><figcaption class="meta-carte">Cabine d'appel en solo</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -363,7 +375,7 @@ page(slug="services", nav="Services",
         <tr><td data-label="Prestation">Impression noir et blanc / couleur</td><td data-label="Statut">À l'usage</td><td data-label="Tarif" class="prix">0,04 € / 0,12 € HT la page</td></tr>
       </tbody>
     </table>
-    <div class="btn-groupe"><a class="btn" href="{u:tarifs}">Voir la page tarifs</a></div>
+    <div class="btn-groupe"><a class="btn btn-secondaire" href="{u:tarifs}">Voir la page tarifs</a></div>
   </div>
 </section>
 {cta}
@@ -380,17 +392,17 @@ page(slug="tarifs", nav="Tarifs",
   <div class="conteneur">
     <div class="deux-colonnes espace-bas"><div class="visuel">{v:Poste de travail équipé dans l'open space:0}</div><div><span class="etiquette">Ce que vous louez</span><h2>Un poste équipé, charges comprises</h2><p>Chaque poste comprend un bureau neuf de 160 × 80 cm, un fauteuil ergonomique, la fibre, le scan vers e-mail, l'accès aux six salles de réunion, aux trois cabines d'appel et à l'espace détente. Les tarifs ci-dessous sont ceux en vigueur en 2026.</p></div></div>
     <div class="grille grille-3">
-      <div class="tarif"><h2 class="h3">Premier poste</h2><p class="prix">350 € <small>HT</small></p><p class="unite">par mois, poste de travail équipé en open space</p><ul class="liste-coches"><li>Bureau neuf 160 × 80 cm, cloison de courtoisie</li><li>Fauteuil ergonomique synchrone réglable</li><li>Fibre, ADSL de secours et Wi-Fi illimités</li><li>Scan vers e-mail (impressions à la page)</li><li>Six salles et trois cabines, réservées en ligne</li><li>Espace détente, local vélos et deux-roues</li></ul><a class="btn" href="{u:contact}?besoin=coworking">Demander un devis</a></div>
-      <div class="tarif mis-en-avant"><span class="badge">Équipes</span><h2 class="h3">Postes supplémentaires</h2><p class="prix">300 € <small>HT</small></p><p class="unite">par mois et par poste, à partir du deuxième</p><ul class="liste-coches"><li>Mêmes prestations que le premier poste</li><li>Postes regroupés dans l'open space</li><li>Ajout d'un poste en quelques jours</li><li>Exemple : 3 postes = 950 € HT / mois</li><li>Exemple : 5 postes = 1 550 € HT / mois</li></ul><a class="btn" href="{u:contact}?besoin=equipe">Installer mon équipe</a></div>
-      <div class="tarif"><h2 class="h3">Salle de réunion</h2><p class="prix">Sur devis</p><p class="unite">pour les entreprises non résidentes</p><ul class="liste-coches"><li>Grande salle d'une dizaine de places</li><li>Salles de 2 à 6 personnes, cabines d'appel</li><li>Écran, audioconférence, Wi-Fi</li><li>Toutes incluses pour les résidents</li></ul><a class="btn btn-secondaire" href="{u:salles-de-reunion-bordeaux}">Voir les salles</a></div>
+      <div class="tarif"><h3>Premier poste</h3><p class="prix">350 € <small>HT</small></p><p class="unite">par mois, poste de travail équipé en open space</p><ul class="liste-coches"><li>Bureau neuf 160 × 80 cm, cloison de courtoisie</li><li>Fauteuil ergonomique synchrone réglable</li><li>Fibre, ADSL de secours et Wi-Fi illimités</li><li>Scan vers e-mail (impressions à la page)</li><li>Six salles et trois cabines, réservées en ligne</li><li>Espace détente, local vélos et deux-roues</li></ul><a class="btn" href="{u:contact}?besoin=coworking">Demander un devis</a></div>
+      <div class="tarif mis-en-avant"><span class="badge">Équipes</span><h3>Postes supplémentaires</h3><p class="prix">300 € <small>HT</small></p><p class="unite">par mois et par poste, à partir du deuxième</p><ul class="liste-coches"><li>Mêmes prestations que le premier poste</li><li>Postes regroupés dans l'open space</li><li>Ajout d'un poste en quelques jours</li><li>Exemple : 3 postes = 950 € HT / mois</li><li>Exemple : 5 postes = 1 550 € HT / mois</li></ul><a class="btn" href="{u:contact}?besoin=equipe">Installer mon équipe</a></div>
+      <div class="tarif"><h3>Salle de réunion</h3><p class="prix">Sur devis</p><p class="unite">pour les entreprises non résidentes</p><ul class="liste-coches"><li>Grande salle d'une dizaine de places</li><li>Salles de 2 à 6 personnes, cabines d'appel</li><li>Écran, audioconférence, Wi-Fi</li><li>Toutes incluses pour les résidents</li></ul><a class="lien-fleche" href="{u:salles-de-reunion-bordeaux}">Voir les salles</a></div>
     </div>
-    <div class="encadre"><h2 class="h3">Besoin d'un poste de temps en temps ?</h2><p>Le flex office loue un poste équipé en open space à la demi-journée ou à la journée, ponctuellement ou quelques jours par mois, sans engagement, pour les indépendants et les salariés de passage. Le tarif dépend du nombre de jours : <a href="{u:contact}?besoin=flex">indiquez-nous vos dates</a>.</p></div>
+    <div class="encadre"><h3>Besoin d'un poste de temps en temps ?</h3><p>Le flex office loue un poste équipé en open space à la demi-journée ou à la journée, ponctuellement ou quelques jours par mois, sans engagement, pour les indépendants et les salariés de passage. Le tarif dépend du nombre de jours : <a href="{u:contact}?besoin=flex">indiquez-nous vos dates</a>.</p></div>
   </div>
 </section>
 
 <section class="section section-gris">
   <div class="conteneur">
-    <div class="en-tete-section"><span class="etiquette">Options</span><h2>Options et consommations, facturées à l'usage</h2></div>
+    <div class="en-tete-section"><h2>Options et consommations, facturées à l'usage</h2></div>
     <table class="tableau-options">
       <caption class="visually-hidden">Options en plus du loyer d'un poste, prix hors taxes</caption>
       <thead><tr><th scope="col">Option</th><th scope="col" class="prix">Prix HT</th></tr></thead>
@@ -448,19 +460,22 @@ page(slug="chartrons-business-center", nav="Le lieu",
   </div>
 </section>
 
-<section class="section section-gris">
+<section class="section section-gris" id="acces">
   <div class="conteneur">
-    <div class="en-tete-section"><span class="etiquette">Accès</span><h2>Comment venir au 9 rue André Darbon ?</h2></div>
-    <div class="grille grille-3">
-      <div class="carte"><div class="icone">{tram}</div><h3>En tramway et en bus</h3><ul><li><strong>Tram B</strong>, arrêt Chartrons</li><li><strong>Tram C</strong>, arrêt Camille Godard</li><li><strong>Bus 4 et 15</strong>, arrêt Picard</li></ul><p>Depuis la gare Saint-Jean, comptez une vingtaine de minutes en tram C (horaires sur <a href="https://www.infotbm.com/" rel="noopener">infotbm.com</a>).</p></div>
-      <div class="carte"><div class="icone">{parking}</div><h3>En voiture</h3><p>Accès par les boulevards ou par les quais (quai de Bacalan). Place de parking en garage couvert sur abonnement (130 € HT par mois) et stationnement visiteurs possible dans le quartier.</p></div>
-      <div class="carte"><div class="icone">{pin}</div><h3>À vélo</h3><p>Pistes cyclables sur les quais jusqu'aux Bassins à flot, local vélos sécurisé dans l'immeuble, stations V³ à proximité.</p></div>
+    <div class="en-tete-section"><h2>Comment venir au 9 rue André Darbon ?</h2></div>
+    <div class="acces-grille">
+      <div>
+        <address class="espace-bas-s">{nom}<br>{adresse}<br>{cp} {ville}<br>Téléphone : <a href="tel:{tel_intl}">{tel}</a></address>
+        {plan_acces}
+      </div>
+      <div>
+        <div class="carte-plan" id="plan"><div class="carte-plan-invite"><span class="pin" aria-hidden="true">{pin}</span><button class="btn" type="button" id="charger-plan">Afficher le plan Google Maps</button><p>En affichant le plan, vous acceptez que Google reçoive votre adresse IP et puisse déposer des cookies (<a href="{u:politique-de-confidentialite}#cookies">en savoir plus</a>).</p></div></div>
+        <p class="meta">Plan fourni par Google Maps. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9+rue+Andr%C3%A9+Darbon+33300+Bordeaux" rel="noopener" target="_blank">Calculer l'itinéraire dans Google Maps (nouvel onglet)</a>.</p>
+      </div>
     </div>
-    <div class="espace-haut">
-      <h3>Adresse</h3>
-      <address class="prose">{nom}<br>{adresse}<br>{cp} {ville}<br>Téléphone : <a href="tel:{tel_intl}">{tel}</a></address>
-      <div class="carte-plan" id="plan"><div class="carte-plan-invite"><button class="btn" type="button" id="charger-plan">Afficher le plan Google Maps</button><p>En affichant le plan, vous acceptez que Google reçoive votre adresse IP et puisse déposer des cookies (<a href="{u:politique-de-confidentialite}#cookies">en savoir plus</a>).</p></div></div>
-      <p class="meta">Plan fourni par Google Maps. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=9+rue+Andr%C3%A9+Darbon+33300+Bordeaux" rel="noopener" target="_blank">Calculer l'itinéraire dans Google Maps (nouvel onglet)</a>.</p>
+    <div class="grille grille-2 espace-haut">
+      <div class="carte"><div class="icone">{parking}</div><h3>En voiture</h3><p>Accès par les boulevards ou par les quais (quai de Bacalan). Place de parking en garage couvert sur abonnement (130 € HT par mois) et stationnement visiteurs possible dans le quartier.</p></div>
+      <div class="carte"><div class="icone">{pin}</div><h3>À vélo</h3><p>Pistes cyclables sur les quais jusqu'aux Bassins à flot, local vélos sécurisé dans l'immeuble, stations V³ à proximité. Horaires du tram sur <a href="https://www.infotbm.com/" rel="noopener">infotbm.com</a>.</p></div>
     </div>
   </div>
 </section>
@@ -473,7 +488,7 @@ page(slug="chartrons-business-center", nav="Le lieu",
       <h2>Pourquoi s'installer aux Chartrons ?</h2>
       <p>Les Chartrons sont l'ancien quartier des négociants en vin de Bordeaux, entre le centre historique et les Bassins à flot (où se trouve la <a href="https://www.laciteduvin.com/" rel="noopener">Cité du Vin</a>). Le quartier a gardé ses échoppes et ses antiquaires, et accueille aujourd'hui des agences, des start-up et des écoles. Les restaurants et commerces de la rue Notre-Dame et des quais sont à quelques minutes à pied.</p>
       <p>Pour une entreprise, c'est une adresse reconnue à Bordeaux, bien desservie, avec des écoles de commerce et d'informatique à proximité qui facilitent le recrutement de stagiaires et d'alternants.</p>
-      <div class="btn-groupe"><a class="btn" href="{u:contact}?besoin=visite">Demander une visite</a><a class="btn btn-secondaire" href="{u:guide-quartier-chartrons-entreprise}">Lire notre guide du quartier</a></div>
+      <div class="btn-groupe"><a class="btn" href="{u:contact}?besoin=visite">Demander une visite</a><a class="lien-fleche" href="{u:guide-quartier-chartrons-entreprise}">Lire notre guide du quartier</a></div>
     </div>
   </div>
 </section>
@@ -488,13 +503,12 @@ page(slug="temoignages", nav="Témoignages",
      corps="""
 <section class="section">
   <div class="conteneur">
-    <div class="visuel espace-bas">{v:La communauté de coworkers dans l'espace détente:1:plein}</div>
     <h2 class="visually-hidden">Les témoignages</h2>
-    <div class="grille grille-3">{temoignages:7}</div>
+    {temoignages_page}
   </div>
 </section>
 <section class="section section-gris">
-  <div class="conteneur centre">
+  <div class="conteneur">
     <span class="etiquette">Ils nous font confiance</span>
     <h2>Des entreprises de tous les secteurs</h2>
     <ul class="logos">{logos}</ul>
@@ -645,6 +659,7 @@ ARTICLES = [
       h1="Domicilier son entreprise à Bordeaux : adresse, bureau ou siège ?",
       chapo="Le siège social d'une entreprise doit être une adresse réelle. À Bordeaux, trois options s'offrent au créateur : son domicile, une société de domiciliation ou un espace de bureaux. Voici comment les comparer.",
       corps="""
+<p class="encadre"><strong>À savoir avant de lire :</strong> au Chartrons Business Center, la domiciliation est proposée aux résidents qui louent un poste, pas en adresse seule. Cochez la case prévue dans le <a href="{u:contact}?besoin=coworking">formulaire de demande</a>.</p>
 <h2>Ce que dit la règle</h2>
 <p>Toute société doit déclarer un siège social, qui figure sur le Kbis, les factures et les contrats. Cette adresse détermine le greffe compétent et le lieu de réception des courriers officiels. Elle doit correspondre à un lieu où l'entreprise a le droit de s'installer : un domicile sous conditions, un local loué ou un contrat de domiciliation.</p>
 <h2>Option 1 : domicilier chez soi</h2>
@@ -698,7 +713,7 @@ page(slug="contact", nav="Contact",
      title="Contact et visite | Chartrons Business Center, Bordeaux",
      description="Demandez une visite ou un devis pour un bureau, un poste de coworking ou une salle de réunion aux Chartrons, Bordeaux. Réponse dans la journée.",
      h1="Contact : demander une visite ou un devis",
-     chapo="Appelez-nous, ou laissez vos coordonnées et le nombre de postes souhaité : nous vous rappelons dans la journée pour fixer une visite ou vous envoyer un devis.",
+     chapo="Appelez-nous, ou laissez vos coordonnées et le nombre de postes souhaité : nous vous rappelons pour fixer une visite ou vous envoyer un devis. " + PROMESSE,
      corps="""
 <section class="section">
   <div class="conteneur mise-en-page">
@@ -713,15 +728,25 @@ page(slug="contact", nav="Contact",
         </div>
         <div class="ligne">
           <div><label for="email">E-mail <span class="obligatoire" aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" required aria-required="true" aria-describedby="aide-email"><p class="aide" id="aide-email">Pour vous envoyer le devis.</p></div>
-          <div><label for="telephone">Téléphone</label><input id="telephone" name="telephone" type="tel" autocomplete="tel" aria-describedby="aide-tel"><p class="aide" id="aide-tel">Pour vous rappeler plus vite.</p></div>
+          <div><label for="telephone">Téléphone</label><input id="telephone" name="telephone" type="tel" autocomplete="tel" inputmode="tel" pattern="[+]?[0-9][0-9 .]{8,18}" aria-describedby="aide-tel"><p class="aide" id="aide-tel">Pour vous rappeler plus vite.</p></div>
         </div>
         <div class="ligne">
           <div><label for="besoin">Votre besoin <span class="obligatoire" aria-hidden="true">*</span></label><select id="besoin" name="besoin" required aria-required="true"><option value="">Choisir</option><option data-cle="coworking">Un poste en coworking</option><option data-cle="equipe">Des bureaux pour une équipe</option><option data-cle="flex">Du flex office, quelques jours par mois</option><option data-cle="salle">Une salle de réunion</option><option data-cle="visite">Une visite, sans engagement</option><option>Autre demande</option></select></div>
           <div><label for="postes" id="label-postes">Nombre de postes</label><input id="postes" name="postes" type="number" min="1" max="30" inputmode="numeric"></div>
         </div>
+        <div class="champ-besoin" data-pour="salle">
+          <div class="ligne">
+            <div><label for="date_salle">Date souhaitée <span class="obligatoire" aria-hidden="true">*</span></label><input id="date_salle" name="date_salle" type="date" data-requis></div>
+            <div><label for="duree_salle">Durée</label><select id="duree_salle" name="duree_salle"><option>Demi-journée, matin</option><option>Demi-journée, après-midi</option><option>Journée</option><option>Une ou deux heures</option></select></div>
+          </div>
+        </div>
+        <div class="champ-besoin" data-pour="flex"><label for="jours_flex">Dates ou rythme souhaité <span class="obligatoire" aria-hidden="true">*</span></label><input id="jours_flex" name="jours_flex" type="text" data-requis placeholder="Par exemple : 2 jours par semaine, ou les 12 et 13 janvier"></div>
+        <div class="champ-besoin" data-pour="visite"><label for="creneaux">Deux créneaux qui vous arrangent</label><input id="creneaux" name="creneaux" type="text" placeholder="Par exemple : mardi matin ou jeudi après 14 h"></div>
+        <div class="champ-besoin" data-pour="coworking equipe"><label for="date_arrivee">Date d'arrivée souhaitée</label><input id="date_arrivee" name="date_arrivee" type="date"></div>
         <div><label for="message">Message</label><textarea id="message" name="message" rows="5" placeholder="Date d'arrivée souhaitée, options utiles (parking, ligne fixe), questions"></textarea></div>
-        <label class="consentement"><input type="checkbox" id="consentement" name="consentement" required aria-required="true"><span>J'ai lu la <a href="{u:politique-de-confidentialite}">politique de confidentialité</a> : mes informations servent uniquement à traiter ma demande. <span class="obligatoire" aria-hidden="true">*</span></span></label>
+        <label class="case"><input type="checkbox" id="domiciliation" name="domiciliation" value="oui"><span>Je souhaite aussi domicilier mon entreprise à cette adresse (réservé aux résidents qui louent un poste)</span></label>
         <div class="envoi"><button class="btn" type="submit">Envoyer ma demande</button></div>
+        <p class="info-rgpd">Shared Values traite ces informations pour répondre à votre demande de visite, de devis ou de salle. Elles sont conservées trois ans au plus après notre dernier échange. Vous pouvez y accéder, les rectifier ou les faire supprimer en écrivant à <a href="mailto:{email}">{email}</a>. En savoir plus : <a href="{u:politique-de-confidentialite}">politique de confidentialité</a>.</p>
         <div class="envoi-etat" role="status" aria-live="polite"></div>
       </form>
     </div>
@@ -736,9 +761,9 @@ page(slug="contact", nav="Contact",
         </ul>
       </div>
       <div class="carte">
-        <h3>Venir en transports</h3>
-        <ul><li>Tram B, arrêt Chartrons</li><li>Tram C, arrêt Camille Godard</li><li>Bus 4 et 15, arrêt Picard</li></ul>
-        <p class="espace-haut-s"><a href="{u:chartrons-business-center}">Plan d'accès et parking</a></p>
+        <h3>Venir au centre</h3>
+        {plan_acces}
+        <p class="espace-haut-s"><a class="lien-fleche" href="{u:chartrons-business-center}#acces">Plan et accès en voiture ou à vélo</a></p>
       </div>
     </aside>
   </div>
@@ -748,21 +773,21 @@ page(slug="contact", nav="Contact",
 # ----- Pages légales
 page(slug="merci", nav=None, noindex=True,
      title="Demande envoyée | Chartrons Business Center",
-     description="Votre demande a bien été envoyée à l'équipe du Chartrons Business Center. Réponse dans la journée, en semaine.",
-     h1="Merci, votre demande est envoyée", chapo="Nous vous répondons dans la journée en semaine, par e-mail ou par téléphone si vous nous avez laissé un numéro. Pour une réponse immédiate, appelez-nous au " + TEL + ".",
+     description="Votre demande a bien été envoyée à l'équipe du Chartrons Business Center. Réponse dans la journée ouvrée.", compact=True,
+     h1="Merci, votre demande est envoyée", chapo=PROMESSE + " Pour une réponse immédiate, appelez-nous au " + TEL + ".",
      corps="""
-<section class="section"><div class="conteneur"><div class="prose">
-<h2>En attendant notre réponse</h2>
-<ul>
-<li><a href="{u:tarifs}">Consulter les tarifs</a> des postes, bureaux et salles de réunion.</li>
-<li><a href="{u:chartrons-business-center}">Préparer votre venue</a> : accès, tram, parking.</li>
-<li><a href="{u:guide}">Lire le guide</a> pour choisir entre coworking et bureau fermé.</li>
-</ul>
-<p><a class="btn" href="{u:}">Retour à l'accueil</a></p>
-</div></div></section>
+<section class="section"><div class="conteneur">
+<h2>La suite</h2>
+<ol class="etapes">
+  <li><h3>Nous vous recontactons</h3><p>Par téléphone si vous avez laissé un numéro, sinon par e-mail, pour préciser votre besoin.</p></li>
+  <li><h3>Visite de l'open space</h3><p>30 minutes sur place, du lundi au vendredi : postes, salles, espace détente. <a href="{u:chartrons-business-center}#acces">Préparer votre venue</a>.</p></li>
+  <li><h3>Devis au nombre de postes</h3><p>Avec les options utiles (parking, ligne fixe). Les prix sont déjà sur la page <a href="{u:tarifs}">tarifs</a>.</p></li>
+</ol>
+<p class="suite-section"><a class="lien-fleche" href="{u:guide}">En attendant, lire le guide pour bien choisir son bureau</a></p>
+</div></section>
 """)
 
-page(slug="mentions-legales", nav=None,
+page(slug="mentions-legales", nav=None, compact=True,
      title="Mentions légales | Chartrons Business Center",
      description="Mentions légales du site location-bureau-bordeaux.fr : éditeur Shared Values, siège à Bordeaux, directeur de la publication et hébergeur du site.",
      h1="Mentions légales", chapo="",
@@ -784,7 +809,7 @@ page(slug="mentions-legales", nav=None,
 <p>Le présent site est soumis au droit français. En cas de litige, et à défaut d'accord amiable, les tribunaux de Bordeaux sont seuls compétents.</p>
 </div></div></section>
 """)
-page(slug="politique-de-confidentialite", nav=None,
+page(slug="politique-de-confidentialite", nav=None, compact=True,
      title="Politique de confidentialité | Chartrons Business Center",
      description="Données collectées par le formulaire de contact, durée de conservation, destinataires, cookies et droits RGPD sur le site location-bureau-bordeaux.fr.",
      h1="Politique de confidentialité", chapo="",
@@ -806,8 +831,25 @@ page(slug="politique-de-confidentialite", nav=None,
 <p>Seule exception, à votre demande : sur la page d'accès, le plan Google Maps ne s'affiche que si vous cliquez sur « Afficher le plan Google Maps ». Ce clic vaut accord pour ce seul affichage. Google (Google LLC, États-Unis) reçoit alors votre adresse IP et l'adresse de la page, et peut déposer ses propres cookies ; ce transfert est encadré par le Data Privacy Framework. Sans ce clic, rien n'est envoyé à Google. Le lien « Calculer l'itinéraire » ouvre Google Maps dans un nouvel onglet, hors de notre site.</p>
 </div></div></section>
 """)
-page(slug="plan-du-site", nav=None,
+page(slug="plan-du-site", nav=None, compact=True,
      title="Plan du site | Chartrons Business Center",
      description="Toutes les pages du site location-bureau-bordeaux.fr : bureaux, coworking, salles de réunion, services, tarifs, lieu, témoignages, FAQ, guide et contact.",
      h1="Plan du site", chapo="",
      corps="""<section class="section"><div class="conteneur"><div class="prose">{plan}</div></div></section>""")
+
+# ----- Page 404 (servie par le serveur pour toute adresse inconnue)
+page(slug="404", nav=None, noindex=True, compact=True,
+     title="Page introuvable | " + NOM,
+     description="Cette page n'existe pas ou a été déplacée. Retrouvez les bureaux, le coworking, les salles de réunion et les tarifs du " + NOM + ".",
+     h1="Page introuvable", chapo="La page demandée n'existe pas ou a été déplacée. Voici les pages les plus consultées.",
+     corps="""
+<section class="section"><div class="conteneur">
+  <h2 class="visually-hidden">Pages principales</h2>
+  <div class="grille grille-3">
+    <article class="carte carte-photo"><div class="carte-visuel">{photo:bureau:Postes de travail équipés face aux fenêtres de l'open space}</div><h3><a class="carte-lien" href="{u:location-bureaux-bordeaux}">Bureaux équipés</a></h3><p>Un poste prêt à l'emploi dès 350 € HT par mois.</p><span class="lien" aria-hidden="true">Voir les bureaux</span></article>
+    <article class="carte carte-photo"><div class="carte-visuel">{photo:salle-box:Cabine de réunion vitrée avec une personne au travail}</div><h3><a class="carte-lien" href="{u:salles-de-reunion-bordeaux}">Salles de réunion</a></h3><p>Six salles et trois cabines d'appel.</p><span class="lien" aria-hidden="true">Voir les salles</span></article>
+    <article class="carte carte-photo"><div class="carte-visuel">{photo:openspace:Postes alignés le long des baies vitrées de l'open space}</div><h3><a class="carte-lien" href="{u:tarifs}">Tarifs</a></h3><p>Tout compris, sans frais de dossier.</p><span class="lien" aria-hidden="true">Voir les tarifs</span></article>
+  </div>
+  <p class="suite-section"><a class="lien-fleche" href="{u:plan-du-site}">Toutes les pages du site</a></p>
+</div></section>
+""")

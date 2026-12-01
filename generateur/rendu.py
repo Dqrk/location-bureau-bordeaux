@@ -14,7 +14,7 @@ def empreinte(t): return base64.b64encode(hashlib.sha256(t.encode()).digest()).d
 SCRIPT = open(os.path.join(SRC, "src", "js", "site.js"), encoding="utf-8").read().strip()
 
 # ---------------------------------------------------------------- garde-fous
-JETONS = re.compile(r"\{(?:u|v|faq|photo|temoignages|slider):[^}]*\}|\{(?:logos|articles|plan|cta|cta_interne|formto|tel|tel_intl|email|nom|adresse|cp|ville|date_fr)\}")
+JETONS = re.compile(r"\{(?:u|v|faq|photo|temoignages|slider):[^}]*\}|\{(?:logos|articles|plan|plan_acces|promesse|cta|cta_interne|formto|tel|tel_intl|email|nom|adresse|cp|ville|date_fr)\}")
 def controler(dist):
     """Arrête le build si une page contient un jeton non remplacé, un « [à compléter] », un lien interne vers une page absente
     ou une balise title / description hors des longueurs utiles."""
@@ -70,6 +70,12 @@ def faq_html(cle):
         out.append(f'<div class="faq-item"><h3><button type="button" aria-expanded="true" aria-controls="faq-{cle}-{i}">{q}</button></h3><div class="reponse" id="faq-{cle}-{i}"><p>{r}</p></div></div>')
     return "".join(out), items
 
+def temoignage(t, classe=""):
+    nom, soc, txt = t
+    ini = "".join(x[0] for x in nom.split()[:2])
+    return f'<figure class="temoignage{classe}"><blockquote><p>{txt}</p></blockquote><figcaption><span class="avatar" aria-hidden="true">{ini}</span><span><strong>{nom}</strong><span>{soc}</span></span></figcaption></figure>'
+def temoignage_phare():
+    return temoignage(TEMOIGNAGES[1], " temoignage-phare")
 def temoignages_html(n):
     out = []
     for nom, soc, txt in TEMOIGNAGES[:n]:
@@ -81,6 +87,34 @@ def date_fr(iso):
     y, m, d = iso.split("-")
     mois = ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"][int(m)-1]
     return f"{int(d)} {mois} {y}"
+
+class Dates:
+    """Date de dernière modification par page (sitemap lastmod, dateModified des articles), tenue dans
+    generateur/dates.json : une page ne change de date que si son contenu change (SEO-07).
+    Le fichier est mis à jour par le build de prod ; il se commite avec le contenu."""
+    FICHIER = os.path.join(SRC, "generateur", "dates.json")
+    def __init__(self, mode):
+        self.mode = mode
+        self.etat = json.load(open(self.FICHIER, encoding="utf-8")) if os.path.exists(self.FICHIER) else {}
+    def date(self, slug, empreinte, base):
+        connu = self.etat.get(slug or "accueil")
+        if connu and connu["empreinte"] == empreinte:
+            return max(connu["date"], base)
+        nouvelle = max(base, __import__("datetime").date.today().isoformat()) if connu else base
+        if self.mode == "prod":
+            self.etat[slug or "accueil"] = {"empreinte": empreinte, "date": nouvelle}
+        return nouvelle
+    def enregistrer(self):
+        if self.mode == "prod":
+            json.dump(self.etat, open(self.FICHIER, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
+
+# Plan d'accès à pastilles : un seul dessin des accès, sur les pages Lieu et Contact (DESIGN-18)
+PLAN_ACCES = ('<ul class="plan-acces" aria-label="Comment venir">'
+    f'<li class="ici"><span class="pastille" aria-hidden="true"></span><span><strong>{ADRESSE}</strong>quartier des Chartrons, proche de tous commerces</span></li>'
+    '<li><span class="pastille" aria-hidden="true">B</span><span><strong>Tram B, arrêt Chartrons</strong>à quelques minutes à pied</span></li>'
+    '<li><span class="pastille" aria-hidden="true">C</span><span><strong>Tram C, arrêt Camille Godard</strong>à quelques minutes à pied ; une vingtaine de minutes depuis la gare Saint-Jean</span></li>'
+    '<li><span class="pastille pastille-carree" aria-hidden="true">Bus</span><span><strong>Bus 4 et 15, arrêt Picard</strong>à proximité</span></li>'
+    '<li><span class="pastille pastille-carree" aria-hidden="true">P</span><span><strong>Parking couvert</strong>dans l\'immeuble, sur abonnement</span></li></ul>')
 
 def rendre(mode):
     """mode = 'preview' (liens relatifs slug.html) ou 'prod' (liens /slug/)."""
@@ -94,7 +128,11 @@ def rendre(mode):
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S); css = re.sub(r"\n\s*\n", "\n", css)
     if mode == "preview": css = css.replace('url("/assets/fonts/', 'url("fonts/')
     cles_hero = sorted(set(HERO_PHOTO.values()) | {PHOTOS[a["h1"]][0] for a in ARTICLES if a["h1"] in PHOTOS} | {"openspace", "lounge"})
-    css += "\n" + "\n".join(f".hero-{c}{{--hero-img:url(img/photos/{c}-1600.webp);--hero-img-m:url(img/photos/{c}-1000.webp)}}" for c in cles_hero)
+    # Haut de page : photo 1600 en grand écran ; en mobile, recadrage portrait (DESIGN-52), en AVIF quand le navigateur le lit
+    portrait = {c: os.path.exists(os.path.join(SRC, "src", "img", "photos", f"{c}-portrait.webp")) for c in cles_hero}
+    css += "\n" + "\n".join(f".hero-{c}{{--hero-img:url(img/photos/{c}-1600.webp);--hero-img-m:url(img/photos/{c}-{'portrait' if portrait[c] else '1000'}.webp)}}" for c in cles_hero)
+    css += "\n@supports (background-image:image-set(url(\"x.avif\") type(\"image/avif\"))){" + "".join(
+        f'.hero-{c}{{--hero-img-m:image-set(url(img/photos/{c}-portrait.avif) type("image/avif"),url(img/photos/{c}-portrait.webp) type("image/webp"))}}' for c in cles_hero if avif(c, "portrait")) + "}"
     CSS_NOM = "style." + hashlib.md5(css.encode()).hexdigest()[:8] + ".css"
     JS_NOM = "site." + hashlib.md5(SCRIPT.encode()).hexdigest()[:8] + ".js"
     open(os.path.join(dist, "assets", JS_NOM), "w", encoding="utf-8").write(SCRIPT + "\n")
@@ -145,15 +183,24 @@ def rendre(mode):
         return f'<nav class="fil" aria-label="Fil d\'Ariane"><ol>{"".join(lis)}</ol></nav>', ld
 
     plan_html = "<ul>" + "".join(f'<li><a href="{u(p["slug"])}">{p["h1"]}</a></li>' for p in PAGES if not p.get("noindex")) + "</ul><h2>Guide</h2><ul>" + "".join(f'<li><a href="{u(a["slug"])}">{a["h1"]}</a></li>' for a in ARTICLES) + "</ul>"
-    articles_html = "".join(
-        f'<article class="carte article-carte"><div class="illustration">{visuel(a["h1"], i, "16/9")}</div><time datetime="{a["date"]}">{date_fr(a["date"])} · {a["temps"]} de lecture</time><h3><a href="{u(a["slug"])}">{a["h1"]}</a></h3><p>{a["description"]}</p><a class="lien" href="{u(a["slug"])}">Lire l\'article</a></article>'
-        for i, a in enumerate(ARTICLES))
-    cta_html = f'<section class="section"><div class="conteneur"><div class="cta"><div><h2>Venir voir l\'open space</h2><p>La visite dure 30 minutes, du lundi au vendredi, sur rendez-vous. Vous recevez le devis au nombre de postes dans la journée.</p></div><p class="actions-visite"><a class="btn" href="{u("contact")}?besoin=visite">Demander une visite</a><span>ou <a href="tel:{TEL_INTL}">{TEL}</a></span></p></div></div></section>'
+    def carte_article(a):
+        cle, alt = PHOTOS.get(a["h1"], ("openspace", ""))
+        img = photo(cle, alt, sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 960px) 45vw, 360px")
+        return (f'<article class="carte carte-photo"><div class="carte-visuel">{img}</div><span class="meta-carte"><time datetime="{a["date"]}">{date_fr(a["date"])}</time> · {a["temps"]} de lecture</span>'
+                f'<h3><a class="carte-lien" href="{u(a["slug"])}">{a["h1"]}</a></h3><p>{a["description"]}</p><span class="lien" aria-hidden="true">Lire l\'article</span></article>')
+    articles_html = "".join(carte_article(a) for a in ARTICLES)
+    cta_html = f'<section class="section"><div class="conteneur"><div class="cta"><div><h2>Venir voir l\'open space</h2><p>La visite dure 30 minutes, du lundi au vendredi, sur rendez-vous. {PROMESSE}</p></div><p class="actions-visite"><a class="btn" href="{u("contact")}?besoin=visite">Demander une visite</a><span>ou <a href="tel:{TEL_INTL}">{TEL}</a></span></p></div></div></section>'
 
     cta_interne = cta_html.replace('<section class="section"><div class="conteneur">', '', 1).replace('</div></section>', '', 1)
     sitemap = []
+    dates = Dates(mode)
     for p in toutes:
         slug = p["slug"]; corps = p["corps"]; ETAT.compteur = 1
+        cta_page = cta_html
+        if p.get("cta"):  # appel propre à la page (ex. salles de réunion pour les non-résidents)
+            titre, texte, libelle, besoin = p["cta"]
+            cta_page = (f'<section class="section"><div class="conteneur"><div class="cta"><div><h2>{titre}</h2><p>{texte} {PROMESSE}</p></div>'
+                        f'<p class="actions-visite"><a class="btn" href="{u("contact")}?besoin={besoin}">{libelle}</a><span>ou <a href="tel:{TEL_INTL}">{TEL}</a></span></p></div></div></section>')
         faq_items = []
         # substitutions
         def sub_u(m): return u(m.group(1))
@@ -167,26 +214,31 @@ def rendre(mode):
         corps = re.sub(r"\{u:([a-z0-9-]*)\}", sub_u, corps)
         corps = re.sub(r"\{faq:([a-z]+)\}", sub_faq, corps)
         corps = re.sub(r"\{photo:([a-z0-9-]+):([^}]+)\}", lambda m: photo(m.group(1), m.group(2), sizes="(max-width: 620px) 100vw, (max-width: 960px) 50vw, 370px"), corps)
+        corps = corps.replace("{temoignages_page}", temoignage_phare() + '<div class="grille grille-3">' + "".join(temoignage(t) for i, t in enumerate(TEMOIGNAGES) if i != 1) + "</div>")
         corps = re.sub(r"\{temoignages:(\d)\}", lambda m: temoignages_html(int(m.group(1))), corps)
         corps = re.sub(r"\{slider:([a-z]+)\}", lambda m: slider_html(m.group(1)), corps)
         corps = corps.replace("{logos}", "".join(f"<li>{l}</li>" for l in LOGOS))
-        corps = corps.replace("{articles}", articles_html).replace("{plan}", plan_html).replace("{cta}", cta_html).replace("{cta_interne}", cta_interne)
+        corps = corps.replace("{articles}", articles_html).replace("{plan}", plan_html).replace("{cta}", cta_page).replace("{cta_interne}", cta_interne)
         for k, v in ICONES.items(): corps = corps.replace("{" + k + "}", v).replace("{" + k + "_ico}", v)
-        corps = corps.replace("{formto}", FORMTO_ENDPOINT).replace("{tel}", TEL).replace("{tel_intl}", TEL_INTL).replace("{email}", EMAIL).replace("{nom}", NOM).replace("{adresse}", ADRESSE).replace("{cp}", CP).replace("{ville}", VILLE).replace("{date_fr}", date_fr(DATE_MAJ))
+        corps = corps.replace("{formto}", FORMTO_ENDPOINT).replace("{promesse}", PROMESSE).replace("{plan_acces}", PLAN_ACCES).replace("{tel}", TEL).replace("{tel_intl}", TEL_INTL).replace("{email}", EMAIL).replace("{nom}", NOM).replace("{adresse}", ADRESSE).replace("{cp}", CP).replace("{ville}", VILLE).replace("{date_fr}", date_fr(DATE_MAJ))
 
+        # Empreinte du contenu propre à la page (hors chemins d'images) : sert aux dates de modification
+        empreinte_contenu = hashlib.sha256((p["h1"] + (p.get("chapo") or "") + re.sub(r'(?:/)?assets/[^"\s]*', "", corps)).encode()).hexdigest()[:16]
+        date_modif = dates.date(slug, empreinte_contenu, p.get("maj", p.get("date", DATE_MAJ)))
         fil_html, fil_ld = fil(p)
         cle_hero = HERO_PHOTO.get(slug) or (PHOTOS[p["h1"]][0] if p["h1"] in PHOTOS else "openspace")
         img_hero = f"{A}img/photos/{cle_hero}"
         style_hero = f' hero-{cle_hero}'
-        preload_hero = (f'<link rel="preload" as="image" href="{img_hero}-1000.webp" media="(max-width: 860px)" fetchpriority="high">'
-                        f'<link rel="preload" as="image" href="{img_hero}-1600.webp" media="(min-width: 861px)" fetchpriority="high">')
+        preload_hero = ((f'<link rel="preload" as="image" href="{img_hero}-portrait.avif" type="image/avif" media="(max-width: 860px)" fetchpriority="high">' if avif(cle_hero, "portrait")
+                         else f'<link rel="preload" as="image" href="{img_hero}-1000.webp" media="(max-width: 860px)" fetchpriority="high">')
+                        + f'<link rel="preload" as="image" href="{img_hero}-1600.webp" media="(min-width: 861px)" fetchpriority="high">')
         og_image = abs_url(f"assets/img/og/{cle_hero}.jpg")
         og_alt = next((alt for cle, alt in PHOTOS.values() if cle == cle_hero), "Open space du " + NOM)
-        ld = [jsonld_org(abs_url), {"@context": "https://schema.org", "@type": "WebSite", "@id": DOMAINE + "/#site", "url": DOMAINE + "/", "name": NOM, "inLanguage": "fr-FR", "alternateName": [MARQUE, "Chartrons Business Center"], "publisher": {"@id": DOMAINE + "/#organisation"}}] if slug == "" else [fil_ld]
+        ld = [jsonld_org(abs_url), {"@context": "https://schema.org", "@type": "WebSite", "@id": DOMAINE + "/#site", "url": DOMAINE + "/", "name": NOM, "inLanguage": "fr-FR", "alternateName": "Chartrons Business Center", "publisher": {"@id": DOMAINE + "/#organisation"}}] if slug == "" else [fil_ld]
         if faq_items and slug == "faq":
             ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for _, q, r in faq_items]})
         if p.get("est_article"):
-            ld.append({"@context": "https://schema.org", "@type": "Article", "headline": p["h1"], "description": p["description"], "datePublished": p["date"], "dateModified": p.get("maj", p["date"]), "image": og_image, "inLanguage": "fr-FR", "mainEntityOfPage": canon(slug), "author": {"@type": "Organization", "name": NOM, "@id": DOMAINE + "/#organisation"}, "publisher": {"@type": "Organization", "name": NOM, "@id": DOMAINE + "/#organisation", "logo": DOMAINE + "/assets/img/logo.png"}})
+            ld.append({"@context": "https://schema.org", "@type": "Article", "headline": p["h1"], "description": p["description"], "datePublished": p["date"], "dateModified": date_modif, "image": og_image, "inLanguage": "fr-FR", "mainEntityOfPage": canon(slug), "author": {"@type": "Organization", "name": NOM, "@id": DOMAINE + "/#organisation"}, "publisher": {"@type": "Organization", "name": NOM, "@id": DOMAINE + "/#organisation", "logo": DOMAINE + "/assets/img/logo.png"}})
         if slug in ("location-bureaux-bordeaux", "coworking-bordeaux-chartrons", "salles-de-reunion-bordeaux"):
             nom_service = {"location-bureaux-bordeaux": "Location de bureaux équipés", "coworking-bordeaux-chartrons": "Coworking", "salles-de-reunion-bordeaux": "Location de salles de réunion"}[slug]
             ld.append({"@context": "https://schema.org", "@type": "Service", "name": nom_service, "serviceType": nom_service, "provider": {"@type": "CoworkingSpace", "name": NOM, "@id": DOMAINE + "/#organisation"}, "areaServed": {"@type": "City", "name": "Bordeaux"}, "url": canon(slug), "description": p["description"], "offers": jsonld_org(abs_url)["makesOffer"][:2] if slug != "salles-de-reunion-bordeaux" else {"@type": "Offer", "name": "Salles de réunion de 2 à 10 personnes et cabines d'appel", "description": "Incluses pour les résidents, réservation en ligne ; sur devis pour les entreprises extérieures"}})
@@ -201,11 +253,16 @@ def rendre(mode):
 </div><a class="suite" href="#suite" aria-label="Aller à la suite de la page"></a></section><div id="suite"></div>"""
         elif p.get("est_article"):
             entete_page = f"""<header class="bandeau{style_hero}"><div class="conteneur">{fil_html}<h1>{p["h1"]}</h1><p class="intro">{p["chapo"]}</p><p class="meta">Publié le <time datetime="{p["date"]}">{date_fr(p["date"])}</time> · {p["temps"]} de lecture · par l'équipe du {NOM}</p></div></header>"""
+            cle_a, alt_a = PHOTOS.get(p["h1"], ("openspace", "Open space du " + NOM))
+            img_article = '<figure class="photo-article">' + photo(cle_a, alt_a, sizes="(max-width: 960px) calc(100vw - 40px), 768px") + '</figure>'
             autres = "".join('<li><a href="%s">%s<span>%s de lecture</span></a></li>' % (u(a["slug"]), a["h1"], a["temps"]) for a in ARTICLES if a["slug"] != slug)
-            corps = f'<section class="section"><div class="conteneur mise-en-page"><article class="prose">{corps}</article><aside class="aside" aria-label="Pour aller plus loin"><div class="aside-bloc"><h2 class="aside-titre">Nos espaces</h2><ul class="aside-liens"><li><a href="{u("location-bureaux-bordeaux")}">Bureaux équipés<span>dès 350 € HT par mois</span></a></li><li><a href="{u("coworking-bordeaux-chartrons")}">Coworking<span>indépendants et petites équipes</span></a></li><li><a href="{u("salles-de-reunion-bordeaux")}">Salles de réunion<span>six salles et trois cabines, en ligne</span></a></li><li><a href="{u("tarifs")}">Tarifs<span>tout compris, sans frais de dossier</span></a></li></ul></div><div class="aside-bloc"><h2 class="aside-titre">Autres articles</h2><ol class="aside-articles">{autres}</ol><a class="aside-tous" href="{u("guide")}">Tout le guide</a></div><div class="aside-visite"><p>Envie de voir l\'open space&nbsp;?</p><a class="btn" href="{u("contact")}?besoin=visite">Demander une visite</a></div></aside></div></section>{cta_html}'
+            corps = f'<section class="section"><div class="conteneur mise-en-page"><article class="prose">{img_article}{corps}</article><aside class="aside" aria-label="Pour aller plus loin"><div class="aside-bloc"><h2 class="aside-titre">Nos espaces</h2><ul class="aside-liens"><li><a href="{u("location-bureaux-bordeaux")}">Bureaux équipés<span>dès 350 € HT par mois</span></a></li><li><a href="{u("coworking-bordeaux-chartrons")}">Coworking<span>indépendants et petites équipes</span></a></li><li><a href="{u("salles-de-reunion-bordeaux")}">Salles de réunion<span>six salles et trois cabines, en ligne</span></a></li><li><a href="{u("tarifs")}">Tarifs<span>tout compris, sans frais de dossier</span></a></li></ul></div><div class="aside-bloc"><h2 class="aside-titre">Autres articles</h2><ol class="aside-articles">{autres}</ol><a class="lien-fleche" href="{u("guide")}">Tout le guide</a></div><div class="aside-visite"><p>Envie de voir l\'open space&nbsp;?</p><a class="btn" href="{u("contact")}?besoin=visite">Demander une visite</a></div></aside></div></section>{cta_page}'
         else:
             chapo = f'<p class="intro">{p["chapo"]}</p>' if p["chapo"] else ""
-            entete_page = f"""<header class="bandeau{style_hero}"><div class="conteneur">{fil_html}<h1>{p["h1"]}</h1>{chapo}</div></header>"""
+            actions = "".join(f'<a class="btn{" btn-secondaire" if i else ""}" href="{u("contact") + "?besoin=" + b if b else u(c)}">{lab}</a>' for i, (lab, b, c) in enumerate(p.get("actions", [])))
+            actions = f'<div class="btn-groupe btn-centre">{actions}</div>' if actions else ""
+            compact = " compact" if p.get("compact") else ""
+            entete_page = f"""<header class="bandeau{compact}{style_hero}"><div class="conteneur">{fil_html}<h1>{p["h1"]}</h1>{chapo}{actions}</div></header>"""
 
         doc = f"""<!DOCTYPE html>
 <html lang="fr">
@@ -243,13 +300,13 @@ def rendre(mode):
 <a class="skip" href="#contenu">Aller au contenu</a>
 <header class="entete"><div class="conteneur">
   <a class="logo" href="{u("")}"><img class="logo-img" src="{A}img/logo.webp" width="200" height="64" alt="Coworking Bordeaux Chartrons, location de bureaux"></a>
-  <nav class="nav" id="menu-principal" aria-label="Navigation principale"><ul>{nav_html(slug)}</ul></nav>
   <div class="entete-actions">
     <a class="tel-cta" href="tel:{TEL_INTL}">{ICONES["telico"]}<span><small>Appelez&#8209;nous</small>{TEL}</span></a>
     <a class="btn btn-cta" href="{'#formulaire' if slug == 'contact' else u("contact") + '?besoin=visite'}">Demander une visite</a>
     <a class="tel-mobile" href="tel:{TEL_INTL}" aria-label="Appeler le {TEL}">{ICONES["telico"]}</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-principal"><span class="burger" aria-hidden="true"></span>Menu</button>
   </div>
+  <nav class="nav" id="menu-principal" aria-label="Navigation principale"><ul>{nav_html(slug)}</ul></nav>
 </div></header>
 <main id="contenu">
 {entete_page}
@@ -259,44 +316,31 @@ def rendre(mode):
   <div class="pied-haut">
     <section class="trouver" aria-labelledby="pied-trouver">
       <p class="pied-titre" id="pied-trouver">Nous trouver</p>
-      <div class="trouver-grille">
-        <div>
-          <address><span class="lieu">{NOM}</span>{ADRESSE}<br>{CP} {VILLE}</address>
-          <dl>
-            <dt>Téléphone</dt><dd><a href="tel:{TEL_INTL}">{TEL}</a></dd>
-            <dt>E-mail</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd>
-            <dt>Visites</dt><dd>du lundi au vendredi, sur rendez-vous</dd>
-          </dl>
-          <p class="liens"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=9+rue+Andr%C3%A9+Darbon+33300+Bordeaux" target="_blank" rel="noopener">Itinéraire sur Google Maps</a><a href="{u("chartrons-business-center")}">Le lieu et l'accès</a></p>
-        </div>
-        <ul class="acces" aria-label="Comment venir">
-          <li class="acces-ici"><span class="pastille" aria-hidden="true"></span><span><strong>{ADRESSE}</strong>quartier des Chartrons, proche de tous commerces</span></li>
-          <li><span class="pastille" aria-hidden="true">B</span><span><strong>Tram B, arrêt Chartrons</strong>à quelques minutes à pied</span></li>
-          <li><span class="pastille" aria-hidden="true">C</span><span><strong>Tram C, arrêt Camille Godard</strong>à quelques minutes à pied</span></li>
-          <li><span class="pastille pastille-carree" aria-hidden="true">Bus</span><span><strong>Bus 4 et 15, arrêt Picard</strong>à proximité</span></li>
-          <li><span class="pastille pastille-carree" aria-hidden="true">P</span><span><strong>Parking couvert</strong>dans l'immeuble, en option</span></li>
-        </ul>
-      </div>
+      <address><span class="lieu">{NOM}</span>{ADRESSE}<br>{CP} {VILLE}, quartier des Chartrons</address>
+      <dl>
+        <dt>Téléphone</dt><dd><a href="tel:{TEL_INTL}">{TEL}</a></dd>
+        <dt>E-mail</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd>
+        <dt>Visites</dt><dd>du lundi au vendredi, sur rendez-vous</dd>
+      </dl>
+      <p class="liens"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=9+rue+Andr%C3%A9+Darbon+33300+Bordeaux" target="_blank" rel="noopener">Itinéraire sur Google Maps</a><a href="{u("chartrons-business-center")}#acces">Accès en tram, bus et voiture</a></p>
     </section>
-    <section class="pied-guide" aria-labelledby="pied-guide">
-      <p class="pied-titre" id="pied-guide">Le guide pour s'installer</p>
-      <ol>{"".join(f'<li><a href="{u(a["slug"])}">{a["h1"].split(" : ")[0]}</a></li>' for a in ARTICLES[:4])}</ol>
-      <a class="tous" href="{u("guide")}">Tous les articles du guide</a>
-    </section>
-  </div>
-  <nav class="pied-nav" aria-label="Pied de page">
+    <nav class="pied-nav" aria-label="Pied de page">
     <div><p class="titre-pied">Nos espaces</p><ul><li><a href="{u("location-bureaux-bordeaux")}">Bureaux équipés</a></li><li><a href="{u("coworking-bordeaux-chartrons")}">Coworking</a></li><li><a href="{u("salles-de-reunion-bordeaux")}">Salles de réunion</a></li><li><a href="{u("tarifs")}">Tarifs</a></li></ul></div>
     <div><p class="titre-pied">Le centre</p><ul><li><a href="{u("chartrons-business-center")}">Le lieu</a></li><li><a href="{u("services")}">Services inclus</a></li><li><a href="{u("temoignages")}">Témoignages</a></li><li><a href="{u("faq")}">Questions fréquentes</a></li></ul></div>
     <div><p class="titre-pied">Informations</p><ul><li><a href="{u("contact")}">Contact et visite</a></li><li><a href="{u("guide")}">Le guide</a></li><li><a href="{u("plan-du-site")}">Plan du site</a></li></ul></div>
   </nav>
+  </div>
   <div class="pied-bas"><p>© {DATE_MAJ[:4]} {NOM}, un espace <a href="https://www.shared-values.fr/" rel="noopener">Shared Values</a>.</p><ul><li><a href="{u("mentions-legales")}">Mentions légales</a></li><li><a href="{u("politique-de-confidentialite")}">Confidentialité</a></li></ul></div>
 </div></footer>
+<div class="barre-mobile" hidden><a class="tel-barre" href="tel:{TEL_INTL}">{ICONES["telico"]}Appeler</a><a class="btn" href="{'#formulaire' if slug == 'contact' else u("contact") + '?besoin=visite'}">Demander une visite</a></div>
 <script src="{A}{JS_NOM}"></script>
 </body>
 </html>
 """
         doc = finitions(doc)
-        if mode == "preview":
+        if slug == "404":  # servie par le serveur à n'importe quelle adresse : liens absolus en prod
+            chemin = os.path.join(dist, "404.html")
+        elif mode == "preview":
             chemin = os.path.join(dist, (slug or "index") + ".html")
         else:
             d = os.path.join(dist, slug) if slug else dist
@@ -304,7 +348,7 @@ def rendre(mode):
         open(chemin, "w", encoding="utf-8").write(doc)
         if p.get("noindex"): continue
         prio = "1.0" if slug == "" else ("0.9" if slug in ("location-bureaux-bordeaux", "coworking-bordeaux-chartrons", "salles-de-reunion-bordeaux", "tarifs") else ("0.3" if slug in ("mentions-legales", "politique-de-confidentialite", "plan-du-site") else "0.7"))
-        sitemap.append((canon(slug), prio, p.get("date", DATE_MAJ)))
+        sitemap.append((canon(slug), prio, date_modif))
 
     # assets
     from PIL import Image
@@ -317,6 +361,7 @@ def rendre(mode):
         w, h = im.size; nh = int(w * 630 / 1200); haut = max(0, (h - nh) // 2)
         im.crop((0, haut, w, haut + nh)).resize((1200, 630), Image.LANCZOS).save(os.path.join(dist, "assets", "img", "og", f"{c}.jpg"), quality=82, optimize=True, progressive=True)
     controler(dist)
+    dates.enregistrer()
 
     if mode == "prod":
         open(os.path.join(dist, "sitemap.xml"), "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{l}</loc><lastmod>{d}</lastmod></url>\n" for l, pr, d in sitemap) + "</urlset>\n")
@@ -406,16 +451,4 @@ ErrorDocument 404 /404.html
   </FilesMatch>
 </IfModule>
 """)
-        p404 = open(os.path.join(dist, "faq", "index.html"), encoding="utf-8").read()
-        p404 = re.sub(r"<main id=\"contenu\">.*?</main>", f'<main id="contenu"><header class="bandeau hero-lounge"><div class="conteneur"><h1>Page introuvable</h1><p class="intro">La page demandée n\'existe pas ou a été déplacée. Les pages les plus utiles sont listées ci-dessous.</p></div></header><section class="section"><div class="conteneur"><div class="prose">{plan_html}</div></div></section></main>', p404, flags=re.S)
-        p404 = re.sub(r"<title>.*?</title>", "<title>Page introuvable | " + NOM + "</title>", p404).replace('<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">', '<meta name="robots" content="noindex">')
-        p404 = re.sub(r'<link rel="canonical"[^>]*>\n', "", p404)
-        p404 = re.sub(r'(<meta name="description" content=")[^"]*', r"\1Cette page n'existe pas ou a été déplacée. Retrouvez les bureaux, le coworking, les salles de réunion et les tarifs du " + NOM + ".", p404)
-        p404 = re.sub(r'(<meta property="og:title" content=")[^"]*', r"\1Page introuvable", p404)
-        p404 = re.sub(r'(<meta property="og:description" content=")[^"]*', r"\1Page introuvable sur le site du " + NOM + ".", p404)
-        p404 = re.sub(r'(<meta property="og:url" content=")[^"]*', r"\1" + DOMAINE + "/404.html", p404)
-        p404 = p404.replace(' aria-current="page"', "")
-        p404 = re.sub(r'<meta (?:property="og:|name="twitter:)[^>]*>\n', "", p404)
-        p404 = re.sub(r'<script type="application/ld\+json">.*?</script>', "", p404, flags=re.S)
-        open(os.path.join(dist, "404.html"), "w", encoding="utf-8").write(p404)
     print(mode, len(toutes), "pages")

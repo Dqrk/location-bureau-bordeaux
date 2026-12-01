@@ -7,6 +7,8 @@
 @font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url("/assets/fonts/instrument-sans-latin-400-700.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
 
 /* Police de secours calibrée sur les métriques d'Instrument Sans : le texte ne bouge pas quand la police arrive */
+/* Secours calibré pour Fraunces 600 (Georgia ajustée) : le titre ne change pas de largeur quand Fraunces arrive */
+@font-face{font-family:"Fraunces Fallback";src:local("Georgia"),local("Times New Roman");size-adjust:104%;ascent-override:94%;descent-override:24%;line-gap-override:0%}
 @font-face{font-family:"Instrument Sans Fallback";src:local("Arial"),local("Liberation Sans"),local("Helvetica");size-adjust:102.1%;ascent-override:95%;descent-override:24.5%;line-gap-override:0%}
 
 :root{
@@ -17,8 +19,12 @@
   --texte-doux:#5c5c5c;     /* 6,7:1 sur blanc, 6,1:1 sur --gris */
   --gris:#f4f4f4;
   --ligne:#e6e6e6;
-  --nuit:#18191b;           /* fond du pied de page */
-  --police-titre:"Fraunces",Georgia,"Times New Roman",serif;
+  --nuit:#18191b;           /* seul fond sombre : pied de page, fond des bandeaux avant la photo */
+  /* Sur fond sombre : trois niveaux seulement */
+  --sombre-doux:rgba(255,255,255,.72);    /* textes secondaires (9:1 sur --nuit) */
+  --sombre-souligne:rgba(255,255,255,.5); /* soulignés et bordures de boutons */
+  --sombre-filet:rgba(255,255,255,.16);   /* filets et survols */
+  --police-titre:"Fraunces","Fraunces Fallback",Georgia,"Times New Roman",serif;
   --police:"Instrument Sans","Instrument Sans Fallback",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --largeur:1180px;
   --c-champ:#8a8a8a;       /* bordures de champs et contrôles : 3,45:1 sur blanc (WCAG 1.4.11) */
@@ -84,7 +90,8 @@ h1,h2,h3{font-family:var(--police-titre);font-weight:600;line-height:var(--lh-ti
 h2{font-size:var(--t-h2);margin-bottom:var(--e-4)}
 h3,.h3{font-size:var(--t-h3)}
 p{margin:0 0 var(--e-4)}
-ul,ol{padding-left:var(--e-5)}
+ul,ol{padding-left:var(--e-5);margin:0 0 var(--e-4)}
+figure{margin:0}
 li{margin-bottom:var(--e-2)}
 /* Les contrôles natifs héritent de la police, de la taille et de l'interlignage */
 button,input,select,textarea{font:inherit}

@@ -1,0 +1,506 @@
+{
+ "bureau-600": {
+  "webp_ko": 32.2,
+  "avif_ko": 22.0,
+  "qualite": 60,
+  "ssim_webp": 0.9777,
+  "ssim_avif": 0.9797
+ },
+ "bureau-800": {
+  "webp_ko": 47.4,
+  "avif_ko": 33.3,
+  "qualite": 60,
+  "ssim_webp": 0.9787,
+  "ssim_avif": 0.9815
+ },
+ "bureau-1000": {
+  "webp_ko": 63.7,
+  "avif_ko": 40.3,
+  "qualite": 56,
+  "ssim_webp": 0.9801,
+  "ssim_avif": 0.9802
+ },
+ "bureau-1200": {
+  "webp_ko": 79.5,
+  "avif_ko": 51.3,
+  "qualite": 56,
+  "ssim_webp": 0.9816,
+  "ssim_avif": 0.9819
+ },
+ "coworking-600": {
+  "webp_ko": 23.8,
+  "avif_ko": 16.8,
+  "qualite": 56,
+  "ssim_webp": 0.9695,
+  "ssim_avif": 0.9709
+ },
+ "coworking-800": {
+  "webp_ko": 36.4,
+  "avif_ko": 25.2,
+  "qualite": 56,
+  "ssim_webp": 0.9719,
+  "ssim_avif": 0.9734
+ },
+ "coworking-1000": {
+  "webp_ko": 50.1,
+  "avif_ko": 35.4,
+  "qualite": 56,
+  "ssim_webp": 0.9743,
+  "ssim_avif": 0.9766
+ },
+ "coworking-1200": {
+  "webp_ko": 63.8,
+  "avif_ko": 45.6,
+  "qualite": 56,
+  "ssim_webp": 0.9765,
+  "ssim_avif": 0.9784
+ },
+ "cuisine-600": {
+  "webp_ko": 27.3,
+  "avif_ko": 20.1,
+  "qualite": 60,
+  "ssim_webp": 0.9822,
+  "ssim_avif": 0.9827
+ },
+ "cuisine-800": {
+  "webp_ko": 40.0,
+  "avif_ko": 29.5,
+  "qualite": 60,
+  "ssim_webp": 0.9832,
+  "ssim_avif": 0.9846
+ },
+ "cuisine-1000": {
+  "webp_ko": 52.7,
+  "avif_ko": 35.1,
+  "qualite": 56,
+  "ssim_webp": 0.984,
+  "ssim_avif": 0.984
+ },
+ "cuisine-1200": {
+  "webp_ko": 65.8,
+  "avif_ko": 38.4,
+  "qualite": 52,
+  "ssim_webp": 0.9825,
+  "ssim_avif": 0.9828
+ },
+ "cuisine-ilot-600": {
+  "webp_ko": 19.0,
+  "avif_ko": 12.6,
+  "qualite": 56,
+  "ssim_webp": 0.9783,
+  "ssim_avif": 0.9796
+ },
+ "cuisine-ilot-800": {
+  "webp_ko": 28.3,
+  "avif_ko": 19.3,
+  "qualite": 56,
+  "ssim_webp": 0.9809,
+  "ssim_avif": 0.9822
+ },
+ "cuisine-ilot-1000": {
+  "webp_ko": 38.0,
+  "avif_ko": 26.0,
+  "qualite": 56,
+  "ssim_webp": 0.9822,
+  "ssim_avif": 0.984
+ },
+ "cuisine-ilot-1200": {
+  "webp_ko": 47.1,
+  "avif_ko": 29.3,
+  "qualite": 52,
+  "ssim_webp": 0.9834,
+  "ssim_avif": 0.9841
+ },
+ "detente-600": {
+  "webp_ko": 25.8,
+  "avif_ko": 20.1,
+  "qualite": 60,
+  "ssim_webp": 0.9751,
+  "ssim_avif": 0.9785
+ },
+ "detente-800": {
+  "webp_ko": 38.2,
+  "avif_ko": 27.4,
+  "qualite": 56,
+  "ssim_webp": 0.9745,
+  "ssim_avif": 0.9762
+ },
+ "detente-1000": {
+  "webp_ko": 51.9,
+  "avif_ko": 37.5,
+  "qualite": 56,
+  "ssim_webp": 0.9768,
+  "ssim_avif": 0.9778
+ },
+ "detente-1200": {
+  "webp_ko": 65.4,
+  "avif_ko": 48.3,
+  "qualite": 56,
+  "ssim_webp": 0.9778,
+  "ssim_avif": 0.9797
+ },
+ "fenetre-600": {
+  "webp_ko": 22.4,
+  "avif_ko": 15.1,
+  "qualite": 56,
+  "ssim_webp": 0.9715,
+  "ssim_avif": 0.9743
+ },
+ "fenetre-800": {
+  "webp_ko": 33.8,
+  "avif_ko": 23.7,
+  "qualite": 56,
+  "ssim_webp": 0.9751,
+  "ssim_avif": 0.9771
+ },
+ "fenetre-1000": {
+  "webp_ko": 46.5,
+  "avif_ko": 33.0,
+  "qualite": 56,
+  "ssim_webp": 0.9772,
+  "ssim_avif": 0.9789
+ },
+ "fenetre-1200": {
+  "webp_ko": 59.9,
+  "avif_ko": 42.5,
+  "qualite": 56,
+  "ssim_webp": 0.9781,
+  "ssim_avif": 0.9805
+ },
+ "grande-salle-600": {
+  "webp_ko": 27.8,
+  "avif_ko": 21.6,
+  "qualite": 60,
+  "ssim_webp": 0.9711,
+  "ssim_avif": 0.9743
+ },
+ "grande-salle-800": {
+  "webp_ko": 42.8,
+  "avif_ko": 33.4,
+  "qualite": 60,
+  "ssim_webp": 0.9732,
+  "ssim_avif": 0.9765
+ },
+ "grande-salle-1000": {
+  "webp_ko": 58.5,
+  "avif_ko": 40.7,
+  "qualite": 56,
+  "ssim_webp": 0.9748,
+  "ssim_avif": 0.9752
+ },
+ "grande-salle-1200": {
+  "webp_ko": 75.1,
+  "avif_ko": 60.9,
+  "qualite": 60,
+  "ssim_webp": 0.9772,
+  "ssim_avif": 0.9807
+ },
+ "hero-600": {
+  "webp_ko": 27.4,
+  "avif_ko": 20.7,
+  "qualite": 60,
+  "ssim_webp": 0.9717,
+  "ssim_avif": 0.9756
+ },
+ "hero-800": {
+  "webp_ko": 42.5,
+  "avif_ko": 28.1,
+  "qualite": 56,
+  "ssim_webp": 0.9734,
+  "ssim_avif": 0.9734
+ },
+ "hero-1000": {
+  "webp_ko": 58.7,
+  "avif_ko": 45.4,
+  "qualite": 60,
+  "ssim_webp": 0.9761,
+  "ssim_avif": 0.9799
+ },
+ "hero-1200": {
+  "webp_ko": 75.0,
+  "avif_ko": 51.2,
+  "qualite": 56,
+  "ssim_webp": 0.9776,
+  "ssim_avif": 0.9777
+ },
+ "lounge-600": {
+  "webp_ko": 26.1,
+  "avif_ko": 20.2,
+  "qualite": 60,
+  "ssim_webp": 0.9755,
+  "ssim_avif": 0.9781
+ },
+ "lounge-800": {
+  "webp_ko": 39.4,
+  "avif_ko": 27.1,
+  "qualite": 56,
+  "ssim_webp": 0.9753,
+  "ssim_avif": 0.976
+ },
+ "lounge-1000": {
+  "webp_ko": 53.7,
+  "avif_ko": 37.8,
+  "qualite": 56,
+  "ssim_webp": 0.9775,
+  "ssim_avif": 0.9782
+ },
+ "lounge-1200": {
+  "webp_ko": 68.9,
+  "avif_ko": 49.6,
+  "qualite": 56,
+  "ssim_webp": 0.9791,
+  "ssim_avif": 0.9799
+ },
+ "openspace-600": {
+  "webp_ko": 26.3,
+  "avif_ko": 20.0,
+  "qualite": 60,
+  "ssim_webp": 0.9732,
+  "ssim_avif": 0.9772
+ },
+ "openspace-800": {
+  "webp_ko": 39.4,
+  "avif_ko": 26.6,
+  "qualite": 56,
+  "ssim_webp": 0.9743,
+  "ssim_avif": 0.9753
+ },
+ "openspace-1000": {
+  "webp_ko": 53.0,
+  "avif_ko": 36.9,
+  "qualite": 56,
+  "ssim_webp": 0.9754,
+  "ssim_avif": 0.9775
+ },
+ "openspace-1200": {
+  "webp_ko": 68.0,
+  "avif_ko": 47.6,
+  "qualite": 56,
+  "ssim_webp": 0.9781,
+  "ssim_avif": 0.9794
+ },
+ "plafond-vert-600": {
+  "webp_ko": 30.2,
+  "avif_ko": 23.0,
+  "qualite": 64,
+  "ssim_webp": 0.9849,
+  "ssim_avif": 0.9868
+ },
+ "plafond-vert-800": {
+  "webp_ko": 43.8,
+  "avif_ko": 30.3,
+  "qualite": 60,
+  "ssim_webp": 0.9854,
+  "ssim_avif": 0.9854
+ },
+ "plafond-vert-1000": {
+  "webp_ko": 57.6,
+  "avif_ko": 40.5,
+  "qualite": 60,
+  "ssim_webp": 0.9852,
+  "ssim_avif": 0.9862
+ },
+ "plafond-vert-1200": {
+  "webp_ko": 71.7,
+  "avif_ko": 51.1,
+  "qualite": 60,
+  "ssim_webp": 0.9856,
+  "ssim_avif": 0.9868
+ },
+ "plante-600": {
+  "webp_ko": 31.7,
+  "avif_ko": 23.2,
+  "qualite": 60,
+  "ssim_webp": 0.9794,
+  "ssim_avif": 0.9807
+ },
+ "plante-800": {
+  "webp_ko": 49.0,
+  "avif_ko": 35.7,
+  "qualite": 60,
+  "ssim_webp": 0.9807,
+  "ssim_avif": 0.9823
+ },
+ "plante-1000": {
+  "webp_ko": 66.4,
+  "avif_ko": 49.4,
+  "qualite": 60,
+  "ssim_webp": 0.9815,
+  "ssim_avif": 0.9832
+ },
+ "plante-1200": {
+  "webp_ko": 84.4,
+  "avif_ko": 64.1,
+  "qualite": 60,
+  "ssim_webp": 0.9819,
+  "ssim_avif": 0.9844
+ },
+ "postes-600": {
+  "webp_ko": 27.7,
+  "avif_ko": 19.8,
+  "qualite": 60,
+  "ssim_webp": 0.9816,
+  "ssim_avif": 0.9835
+ },
+ "postes-800": {
+  "webp_ko": 39.9,
+  "avif_ko": 26.4,
+  "qualite": 56,
+  "ssim_webp": 0.9802,
+  "ssim_avif": 0.9812
+ },
+ "postes-1000": {
+  "webp_ko": 52.4,
+  "avif_ko": 35.4,
+  "qualite": 56,
+  "ssim_webp": 0.9821,
+  "ssim_avif": 0.9826
+ },
+ "postes-1200": {
+  "webp_ko": 65.3,
+  "avif_ko": 45.0,
+  "qualite": 56,
+  "ssim_webp": 0.9821,
+  "ssim_avif": 0.9841
+ },
+ "presentation-600": {
+  "webp_ko": 24.5,
+  "avif_ko": 16.9,
+  "qualite": 56,
+  "ssim_webp": 0.9703,
+  "ssim_avif": 0.9715
+ },
+ "presentation-800": {
+  "webp_ko": 37.2,
+  "avif_ko": 25.8,
+  "qualite": 56,
+  "ssim_webp": 0.9723,
+  "ssim_avif": 0.9741
+ },
+ "presentation-1000": {
+  "webp_ko": 51.2,
+  "avif_ko": 35.4,
+  "qualite": 56,
+  "ssim_webp": 0.9744,
+  "ssim_avif": 0.9766
+ },
+ "presentation-1200": {
+  "webp_ko": 65.4,
+  "avif_ko": 46.1,
+  "qualite": 56,
+  "ssim_webp": 0.9767,
+  "ssim_avif": 0.979
+ },
+ "salle-1-600": {
+  "webp_ko": 26.2,
+  "avif_ko": 21.0,
+  "qualite": 60,
+  "ssim_webp": 0.9696,
+  "ssim_avif": 0.9736
+ },
+ "salle-1-800": {
+  "webp_ko": 40.2,
+  "avif_ko": 28.4,
+  "qualite": 56,
+  "ssim_webp": 0.9694,
+  "ssim_avif": 0.9699
+ },
+ "salle-1-1000": {
+  "webp_ko": 56.5,
+  "avif_ko": 39.8,
+  "qualite": 56,
+  "ssim_webp": 0.9718,
+  "ssim_avif": 0.9723
+ },
+ "salle-1-1200": {
+  "webp_ko": 72.8,
+  "avif_ko": 53.2,
+  "qualite": 56,
+  "ssim_webp": 0.9713,
+  "ssim_avif": 0.9749
+ },
+ "salle-2-600": {
+  "webp_ko": 25.9,
+  "avif_ko": 19.8,
+  "qualite": 60,
+  "ssim_webp": 0.9734,
+  "ssim_avif": 0.9765
+ },
+ "salle-2-800": {
+  "webp_ko": 39.7,
+  "avif_ko": 26.9,
+  "qualite": 56,
+  "ssim_webp": 0.9736,
+  "ssim_avif": 0.9743
+ },
+ "salle-2-1000": {
+  "webp_ko": 54.2,
+  "avif_ko": 36.8,
+  "qualite": 56,
+  "ssim_webp": 0.9757,
+  "ssim_avif": 0.9766
+ },
+ "salle-2-1200": {
+  "webp_ko": 68.3,
+  "avif_ko": 47.8,
+  "qualite": 56,
+  "ssim_webp": 0.9774,
+  "ssim_avif": 0.9787
+ },
+ "salle-box-600": {
+  "webp_ko": 27.5,
+  "avif_ko": 21.5,
+  "qualite": 60,
+  "ssim_webp": 0.9709,
+  "ssim_avif": 0.9749
+ },
+ "salle-box-800": {
+  "webp_ko": 42.7,
+  "avif_ko": 29.2,
+  "qualite": 56,
+  "ssim_webp": 0.972,
+  "ssim_avif": 0.972
+ },
+ "salle-box-1000": {
+  "webp_ko": 58.6,
+  "avif_ko": 40.7,
+  "qualite": 56,
+  "ssim_webp": 0.9743,
+  "ssim_avif": 0.9745
+ },
+ "salle-box-1200": {
+  "webp_ko": 75.1,
+  "avif_ko": 53.2,
+  "qualite": 56,
+  "ssim_webp": 0.9754,
+  "ssim_avif": 0.9767
+ },
+ "vue-600": {
+  "webp_ko": 27.7,
+  "avif_ko": 20.5,
+  "qualite": 60,
+  "ssim_webp": 0.9757,
+  "ssim_avif": 0.9773
+ },
+ "vue-800": {
+  "webp_ko": 41.2,
+  "avif_ko": 27.5,
+  "qualite": 56,
+  "ssim_webp": 0.9747,
+  "ssim_avif": 0.9748
+ },
+ "vue-1000": {
+  "webp_ko": 56.3,
+  "avif_ko": 38.5,
+  "qualite": 56,
+  "ssim_webp": 0.9768,
+  "ssim_avif": 0.9774
+ },
+ "vue-1200": {
+  "webp_ko": 71.5,
+  "avif_ko": 49.9,
+  "qualite": 56,
+  "ssim_webp": 0.9783,
+  "ssim_avif": 0.9791
+ }
+}

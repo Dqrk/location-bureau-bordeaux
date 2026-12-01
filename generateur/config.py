@@ -13,7 +13,9 @@ FORMTO_ENDPOINT = "https://forms.kaizen-agency.fr/f/location-bureau-bordeaux"
 ADRESSE = "9 rue André Darbon"
 CP = "33300"
 VILLE = "Bordeaux"
-DATE_MAJ = "2026-11-24"
+# Une seule promesse de délai, reprise partout (UX-07)
+PROMESSE = "Réponse dans la journée ouvrée, par téléphone ou par e-mail."
+DATE_MAJ = "2026-12-01"
 
 SRC = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 

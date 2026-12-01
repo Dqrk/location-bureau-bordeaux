@@ -4,11 +4,13 @@
   "description": "Outillage de test du site (le site lui-même est généré en Python : build.py)",
   "scripts": {
     "test:navigateur": "node tests/navigateur.js",
-    "test:html": "html-validate \"dist/prod/*.html\" \"dist/prod/*/index.html\""
+    "test:html": "html-validate \"dist/prod/*.html\" \"dist/prod/*/index.html\"",
+    "test:css": "stylelint \"src/css/*.css\""
   },
   "devDependencies": {
     "axe-core": "4.14.0",
     "html-validate": "11.18.0",
-    "playwright": "1.63.0"
+    "playwright": "1.63.0",
+    "stylelint": "16.26.1"
   }
 }

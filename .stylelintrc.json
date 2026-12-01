@@ -1,0 +1,12 @@
+{
+  "rules": {
+    "declaration-block-no-duplicate-properties": [true, { "ignore": ["consecutive-duplicates-with-different-values"] }],
+    "no-duplicate-selectors": true,
+    "color-no-invalid-hex": true,
+    "block-no-empty": true,
+    "property-no-unknown": true,
+    "unit-no-unknown": true,
+    "selector-pseudo-class-no-unknown": true,
+    "declaration-property-value-no-unknown": true
+  }
+}

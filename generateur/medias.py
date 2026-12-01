@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Photos, illustrations, icônes et carrousels."""
-import html, hashlib, re
+import html, hashlib, os, re
 from types import SimpleNamespace
 from .config import *
 
@@ -66,8 +66,15 @@ def photo(cle, alt, prioritaire=False, sizes="(max-width: 860px) 100vw, (max-wid
     if ETAT.compteur == 1: prioritaire = True
     p = ETAT.prefixe + cle
     attrs = 'fetchpriority="high" decoding="async"' if prioritaire else 'loading="lazy" decoding="async"'
-    return (f'<img src="{p}-800.webp" srcset="{p}-600.webp 600w, {p}-800.webp 800w, {p}-1000.webp 1000w, {p}-1200.webp 1200w{f", {p}-1600.webp 1600w" if plein else ""}" sizes="{sizes}" '
-            f'width="1000" height="667" alt="{html.escape(alt)}" {attrs}>')
+    img = (f'<img src="{p}-800.webp" srcset="{p}-600.webp 600w, {p}-800.webp 800w, {p}-1000.webp 1000w, {p}-1200.webp 1200w{f", {p}-1600.webp 1600w" if plein else ""}" sizes="{sizes}" '
+           f'width="1000" height="667" alt="{html.escape(alt)}" {attrs}>')
+    # AVIF d'abord (20 % plus léger à qualité mesurée égale, scripts/generer_photos.py), WebP en repli (PERF-07)
+    if plein or not avif(cle):
+        return img
+    return f'<picture><source type="image/avif" srcset="{p}-600.avif 600w, {p}-800.avif 800w, {p}-1000.avif 1000w, {p}-1200.avif 1200w" sizes="{sizes}">{img}</picture>'
+
+def avif(cle, largeur=1200):
+    return os.path.exists(os.path.join(SRC, "src", "img", "photos", f"{cle}-{largeur}.avif"))
 
 ICONES = {
     "bureau": "<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' aria-hidden='true'><rect x='3' y='4' width='18' height='12' rx='2'/><path d='M3 20h18M8 16v4M16 16v4'/></svg>",

@@ -60,7 +60,7 @@ class GardeFous(unittest.TestCase):
 @unittest.skipUnless(os.path.isdir(PROD), "lancer python3 build.py avant")
 class SiteConstruit(unittest.TestCase):
     def test_nombre_de_pages(self):
-        attendu = len(PAGES) + len(ARTICLES) + 1  # + 404
+        attendu = len(PAGES) + len(ARTICLES)  # 404 comprise
         self.assertEqual(len(pages_prod()), attendu)
 
     def test_un_h1_et_un_title_unique_par_page(self):
@@ -82,7 +82,8 @@ class SiteConstruit(unittest.TestCase):
         sitemap = open(os.path.join(PROD, "sitemap.xml"), encoding="utf-8").read()
         for p in PAGES:
             if p.get("noindex"):
-                doc = open(os.path.join(PROD, p["slug"], "index.html"), encoding="utf-8").read()
+                chemin = os.path.join(PROD, "404.html") if p["slug"] == "404" else os.path.join(PROD, p["slug"], "index.html")
+                doc = open(chemin, encoding="utf-8").read()
                 self.assertIn('content="noindex, follow"', doc)
                 self.assertNotIn("/" + p["slug"] + "/<", sitemap)
 
@@ -97,6 +98,17 @@ class SiteConstruit(unittest.TestCase):
             for img in re.findall(r"<img\b[^>]*>", open(f, encoding="utf-8").read()):
                 self.assertRegex(img, r'\balt="', f)
                 self.assertRegex(img, r'\bwidth="\d+"', f)
+
+    def test_dates_de_modification(self):
+        sitemap = open(os.path.join(PROD, "sitemap.xml"), encoding="utf-8").read()
+        for d in re.findall(r"<lastmod>(.*?)</lastmod>", sitemap):
+            self.assertRegex(d, r"^20\d\d-\d\d-\d\d$")
+
+    def test_photos_avif_avec_repli_webp(self):
+        doc = open(os.path.join(PROD, "index.html"), encoding="utf-8").read()
+        for pic in re.findall(r"<picture>.*?</picture>", doc, re.S):
+            self.assertIn('type="image/avif"', pic)
+            self.assertRegex(pic, r'<img [^>]*\.webp')
 
     def test_htaccess_redirections(self):
         h = open(os.path.join(PROD, ".htaccess"), encoding="utf-8").read()

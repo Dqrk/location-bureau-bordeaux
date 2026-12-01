@@ -1,7 +1,7 @@
 # Contrôle à chaque push et pull request :
 # 1. build (garde-fous : jetons, « [à compléter] », liens internes, longueurs title/description)
 # 2. tests unitaires du générateur et du site construit
-# 3. validation HTML
+# 3. validation HTML et contrôle CSS (stylelint)
 # 4. tests navigateur : formulaire (succès et échecs), CSP, axe-core WCAG 2.2 AA,
 #    débordements (police à 150 %), carrousel différé, focus clavier, rendu sans JavaScript
 name: Contrôle du site
@@ -28,6 +28,8 @@ jobs:
       - run: npm ci
       - name: Validation HTML
         run: npm run test:html
+      - name: Contrôle CSS (doublons, valeurs inconnues)
+        run: npm run test:css
       - run: npx playwright install --with-deps chromium
       - name: Tests navigateur
         run: |

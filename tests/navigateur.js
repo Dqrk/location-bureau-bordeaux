@@ -24,7 +24,7 @@ async function formulaire(b) {
   for (const [nom, rep] of Object.entries(cas)) {
     const c = await b.newContext(); const p = await c.newPage();
     await p.route('**/f/**', r => r.request().method() === 'POST' ? rep(r) : r.continue());
-    await p.goto(BASE + '/contact/?besoin=salle');
+    await p.goto(BASE + '/contact/?besoin=visite');
     await p.fill('#nom', 'Test Audit'); await p.fill('#email', 'test@exemple.fr');
     if (await p.$('#consentement')) await p.check('#consentement');
     await p.click('form [type=submit]');
@@ -38,6 +38,29 @@ async function formulaire(b) {
     }
     await c.close();
   }
+}
+
+async function formulaireChamps(b) {
+  const c = await b.newContext(); const p = await c.newPage(); let envois = 0;
+  await p.route('**/f/**', r => { envois++; r.fulfill({ status: 201, headers: { 'access-control-allow-origin': '*' }, body: '{}' }); });
+  // [UX-01] champs propres au besoin : la date de salle n'apparaît et n'est requise que pour une salle
+  await p.goto(BASE + '/contact/?besoin=salle');
+  ok(await p.isVisible('#date_salle'), '[UX-01] date de salle absente pour ?besoin=salle');
+  ok(!(await p.isVisible('#jours_flex')), '[UX-01] champ flex visible pour une salle');
+  // [A11Y-10] récapitulatif des erreurs, focalisé, avec liens vers les champs
+  await p.click('form [type=submit]'); await p.waitForTimeout(200);
+  const recap = await p.evaluate(() => { const r = document.querySelector('.recap-erreurs'); return r && !r.hidden && document.activeElement === r ? r.querySelectorAll('a').length : 0; });
+  ok(recap >= 3, `[A11Y-10] récapitulatif des erreurs : ${recap} lien(s)`);
+  // [FONC-05] téléphone contrôlé
+  await p.fill('#telephone', 'abc'); await p.click('form [type=submit]'); await p.waitForTimeout(100);
+  ok((await p.getAttribute('#telephone', 'aria-invalid')) === 'true', '[FONC-05] téléphone « abc » accepté');
+  // [FONC-03] robot qui remplit le piège : faux succès, rien n'est envoyé
+  await p.goto(BASE + '/contact/?besoin=visite');
+  await p.fill('#nom', 'Robot'); await p.fill('#email', 'robot@exemple.fr');
+  await p.evaluate(() => { document.getElementById('website').value = 'http://spam'; });
+  await p.click('form [type=submit]'); await p.waitForTimeout(800);
+  ok(envois === 0 && new URL(p.url()).pathname === '/merci/', `[FONC-03] piège : ${envois} envoi(s), page ${new URL(p.url()).pathname}`);
+  await c.close();
 }
 
 async function pages(b) {
@@ -111,7 +134,7 @@ async function sansJs(b) {
 
 (async () => {
   const b = await chromium.launch();
-  try { for (const t of [formulaire, pages, carrousel, focus, sansJs]) await t(b); }
+  try { for (const t of [formulaire, formulaireChamps, pages, carrousel, focus, sansJs]) await t(b); }
   finally { await b.close(); }
   if (echecs.length) { console.log(echecs.map(e => '✗ ' + e).join('\n')); console.log(`${echecs.length} échec(s)`); process.exit(1); }
   console.log(`Tests navigateur : OK (${PAGES.length} pages × 2 largeurs)`);
