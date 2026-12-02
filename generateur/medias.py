@@ -32,7 +32,7 @@ def visuel(titre, variante=0, ratio="4/3", plein=False):
             f"<text x='400' y='{h-40}' text-anchor='middle' font-family='system-ui,sans-serif' font-size='18' fill='#555b6b'>Photo à insérer : {html.escape(titre)}</text></svg>")
 
 PHOTOS = {
- "L'open space lumineux du Chartrons Business Center": ("hero", "Open space lumineux avec grande table partagée, arbre d'intérieur et baies vitrées au Chartrons Business Center"),
+ "L'open space lumineux du Chartrons Business Center": ("hero", "Open space lumineux avec grande table partagée, arbre d'intérieur et baies vitrées au Coworking Bordeaux Chartrons"),
  "L'open space de 700 m² au troisième étage": ("openspace", "Postes de travail alignés le long des baies vitrées de l'open space, avec écrans et fauteuils ergonomiques"),
  "Poste de travail équipé dans l'open space": ("bureau", "Postes de travail équipés d'écrans sur bras articulé, face aux fenêtres, avec plantes vertes"),
  "La communauté de coworkers dans l'espace détente": ("coworking", "Espace détente avec fauteuils, canapés et cabine vitrée dans l'open space"),
@@ -42,7 +42,7 @@ PHOTOS = {
  "Cabine d'appel en solo": ("salle-box", "Cabine vitrée pour les appels, avec une personne qui travaille"),
  "Salle de réunion de 2 à 4 places": ("salle-2", "Salle de réunion vitrée vue depuis l'espace détente"),
  "Salle de réunion en configuration présentation": ("presentation", "Espace de réunion avec cabine vitrée, fauteuils et table ronde"),
- "Façade de l'immeuble rue André Darbon": ("plante", "Poste de travail devant une fenêtre avec arbre d'intérieur au Chartrons Business Center"),
+ "Façade de l'immeuble rue André Darbon": ("plante", "Poste de travail devant une fenêtre avec arbre d'intérieur au Coworking Bordeaux Chartrons"),
  "Le quartier des Chartrons et les Bassins à flot": ("fenetre", "Baies vitrées de l'open space avec vue sur les toits du quartier des Chartrons"),
  "Coworking ou bureau fermé à Bordeaux : lequel choisir ?": ("postes", "Rangée de postes de travail équipés face aux fenêtres"),
  "S'installer aux Chartrons : le quartier vu par une entreprise": ("fenetre", "Baies vitrées de l'open space avec vue sur les toits du quartier des Chartrons"),

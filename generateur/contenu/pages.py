@@ -42,7 +42,7 @@ page(slug="", nav="Accueil",
      title="Coworking et bureaux à Bordeaux Chartrons dès 350 € HT",
      description="Bureaux équipés, coworking, 6 salles de réunion et 3 cabines dans un open space de 700 m² aux Chartrons, Bordeaux. Fibre, tram, dès 350 € HT. Visitez.",
      h1="Location de bureaux et coworking à Bordeaux, aux Chartrons",
-     chapo="Le Chartrons Business Center propose des postes de travail équipés, du coworking, six salles de réunion et trois cabines d'appel dans un open space lumineux de 700 m², au dernier étage d'un immeuble d'architecte. Premier poste à 350 € HT par mois, charges, fibre et salles comprises.",
+     chapo="Le Coworking Bordeaux Chartrons propose des postes de travail équipés, du coworking, six salles de réunion et trois cabines d'appel dans un open space lumineux de 700 m², au dernier étage d'un immeuble d'architecte. Premier poste à 350 € HT par mois, charges, fibre et salles comprises.",
      corps="""
 <section class="section">
   <div class="conteneur">
@@ -65,7 +65,7 @@ page(slug="", nav="Accueil",
     <div>
       <span class="etiquette">Le lieu</span>
       <h2>Un open space de 700 m² au dernier étage, vitré sur toute sa longueur</h2>
-      <p>Le Chartrons Business Center occupe le troisième et dernier étage d'un immeuble d'architecte livré en 2007, au 9 rue André Darbon à Bordeaux. Il accueille un incubateur éco-créatif de jeunes entreprises du numérique, ainsi que des cabinets de conseil en ressources humaines, en droit et en gestion de patrimoine.</p>
+      <p>Le Coworking Bordeaux Chartrons occupe le troisième et dernier étage d'un immeuble d'architecte livré en 2007, au 9 rue André Darbon à Bordeaux. Il accueille un incubateur éco-créatif de jeunes entreprises du numérique, ainsi que des cabinets de conseil en ressources humaines, en droit et en gestion de patrimoine.</p>
       <ul class="liste-coches">
         <li>Parking couvert, local vélos et deux-roues, ascenseur</li>
         <li>Climatisation réversible et contrôle d'accès sécurisé</li>
@@ -139,7 +139,7 @@ page(slug="location-bureaux-bordeaux", nav="Bureaux",
     <div>
       <span class="etiquette">Le poste de travail</span>
       <h2>Qu'est-ce qui est compris dans un bureau équipé ?</h2>
-      <p>Chaque poste de travail loué au Chartrons Business Center comprend un bureau neuf de 160 × 80 cm avec cloison de courtoisie, un fauteuil ergonomique synchrone réglable (dossier, assise, accoudoirs) et un emplacement dans l'open space lumineux du troisième étage. La connexion internet très haut débit, le scan vers e-mail et l'accès aux salles de réunion sont inclus dans le loyer ; les impressions sont facturées à la page. Le détail est sur la page <a href="{u:services}">services inclus</a>, et les résidents en parlent dans leurs <a href="{u:temoignages}">témoignages</a>.</p>
+      <p>Chaque poste de travail loué au Coworking Bordeaux Chartrons comprend un bureau neuf de 160 × 80 cm avec cloison de courtoisie, un fauteuil ergonomique synchrone réglable (dossier, assise, accoudoirs) et un emplacement dans l'open space lumineux du troisième étage. La connexion internet très haut débit, le scan vers e-mail et l'accès aux salles de réunion sont inclus dans le loyer ; les impressions sont facturées à la page. Le détail est sur la page <a href="{u:services}">services inclus</a>, et les résidents en parlent dans leurs <a href="{u:temoignages}">témoignages</a>.</p>
       <ul class="liste-coches">
         <li>Bureau 160 × 80 cm neuf avec cloison de courtoisie</li>
         <li>Fauteuil ergonomique synchrone, dossier et accoudoirs réglables</li>
@@ -168,7 +168,7 @@ page(slug="location-bureaux-bordeaux", nav="Bureaux",
   <div class="conteneur">
     <div class="en-tete-section"><span class="etiquette">Bureau équipé ou bail classique ?</span><h2>Pourquoi louer un poste plutôt que des locaux ?</h2></div>
     <table>
-      <caption>Comparaison entre un poste équipé au Chartrons Business Center et une location de bureaux classique</caption>
+      <caption>Comparaison entre un poste équipé au Coworking Bordeaux Chartrons et une location de bureaux classique</caption>
       <thead><tr><th scope="col">Critère</th><th scope="col">Poste équipé aux Chartrons</th><th scope="col">Bail commercial classique</th></tr></thead>
       <tbody>
         <tr><td data-label="Critère">Engagement</td><td data-label="Poste équipé aux Chartrons">Mensuel, un poste à la fois</td><td data-label="Bail commercial classique">Bail 3-6-9 ans, dépôt de garantie</td></tr>
@@ -207,7 +207,7 @@ page(slug="coworking-bordeaux-chartrons", nav="Coworking",
      title="Coworking à Bordeaux Chartrons | 700 m², dès 350 € HT",
      description="Coworking aux Chartrons à Bordeaux : poste fixe dans un open space de 700 m², indépendants et start-up, fibre et salles incluses. Visitez.",
      h1="Coworking à Bordeaux, dans le quartier des Chartrons",
-     chapo="Le coworking du Chartrons Business Center réunit indépendants, fondateurs de start-up et cabinets de conseil dans un open space de 700 m². On y partage les coûts d'un vrai bureau, un réseau professionnel et une salle de vie où l'on se croise le midi. Tarif 2026 : 350 € HT par mois le poste, tout compris.",
+     chapo="Le coworking du Coworking Bordeaux Chartrons réunit indépendants, fondateurs de start-up et cabinets de conseil dans un open space de 700 m². On y partage les coûts d'un vrai bureau, un réseau professionnel et une salle de vie où l'on se croise le midi. Tarif 2026 : 350 € HT par mois le poste, tout compris.",
      corps="""
 <section class="section">
   <div class="conteneur deux-colonnes">
@@ -215,7 +215,7 @@ page(slug="coworking-bordeaux-chartrons", nav="Coworking",
     <div>
       <span class="etiquette">Le principe</span>
       <h2>Qu'est-ce que le coworking, concrètement ?</h2>
-      <p>Le coworking consiste à partager un espace de travail entre professionnels qui n'appartiennent pas à la même entreprise. Au Chartrons Business Center, chaque coworker dispose d'un poste fixe et équipé dans l'open space, et met en commun le reste : la connexion fibre, les salles de réunion, l'imprimante, la salle de vie et le local vélos. Une place de parking couvert est disponible en option.</p>
+      <p>Le coworking consiste à partager un espace de travail entre professionnels qui n'appartiennent pas à la même entreprise. Au Coworking Bordeaux Chartrons, chaque coworker dispose d'un poste fixe et équipé dans l'open space, et met en commun le reste : la connexion fibre, les salles de réunion, l'imprimante, la salle de vie et le local vélos. Une place de parking couvert est disponible en option.</p>
       <p>L'intérêt dépasse la simple économie. Les indépendants sortent de leur domicile, retrouvent un cadre de travail et une frontière entre vie pro et vie perso. Les fondateurs de jeunes entreprises trouvent des voisins avec des métiers complémentaires : développeurs, juristes, consultants RH, graphistes, gestionnaires de patrimoine.</p>
     </div>
   </div>
@@ -338,7 +338,7 @@ page(slug="services", nav="Services",
      title="Services inclus dans votre bureau à Bordeaux Chartrons",
      description="Tout ce que comprend votre bureau aux Chartrons : fibre, salles de réunion, impression, espace détente, local vélos, accès PMR. Parking en option.",
      h1="Les services inclus dans votre bureau aux Chartrons",
-     chapo="Au Chartrons Business Center, le loyer d'un poste couvre l'essentiel : mobilier, connexion fibre, salles de réunion, scan vers e-mail et espace de vie. Le parking, la téléphonie fixe et les impressions sont les seules options facturées, à l'usage.",
+     chapo="Au Coworking Bordeaux Chartrons, le loyer d'un poste couvre l'essentiel : mobilier, connexion fibre, salles de réunion, scan vers e-mail et espace de vie. Le parking, la téléphonie fixe et les impressions sont les seules options facturées, à l'usage.",
      corps="""
 <section class="section">
   <div class="conteneur">
@@ -436,17 +436,17 @@ page(slug="tarifs", nav="Tarifs",
 
 # ----- Le lieu
 page(slug="chartrons-business-center", nav="Le lieu",
-     title="Le lieu et l'accès | Chartrons Business Center, Bordeaux",
+     title="Le lieu et l'accès | Coworking Bordeaux Chartrons, Bordeaux",
      description="Immeuble d'architecte, 9 rue André Darbon, Bordeaux Chartrons : open space de 700 m², parking couvert, ascenseur, tram B et C. Plan d'accès.",
-     h1="Le Chartrons Business Center, à Bordeaux",
-     chapo="Le Chartrons Business Center est situé au 9 rue André Darbon, à Bordeaux, dans le quartier des Chartrons, à deux pas des Bassins à flot. L'immeuble, conçu par un architecte et livré en 2007, appartient à <a href=\"https://www.shared-values.fr/\" target=\"_blank\" rel=\"noopener\">Shared Values</a> et abrite un incubateur éco-créatif de jeunes entreprises du numérique.",
+     h1="Le lieu : l'immeuble Chartrons Business Center, à Bordeaux",
+     chapo="Le Coworking Bordeaux Chartrons occupe le dernier étage du Chartrons Business Center, au 9 rue André Darbon, à Bordeaux, dans le quartier des Chartrons, à deux pas des Bassins à flot. L'immeuble, conçu par un architecte et livré en 2007, appartient à <a href=\"https://www.shared-values.fr/\" target=\"_blank\" rel=\"noopener\">Shared Values</a> et abrite un incubateur éco-créatif de jeunes entreprises du numérique.",
      corps="""
 <section class="section">
   <div class="conteneur deux-colonnes">
     <div>
       <span class="etiquette">L'immeuble</span>
       <h2>Un immeuble d'architecte, pensé pour le travail</h2>
-      <p>Livré en 2007, l'immeuble réunit sur quatre niveaux des entreprises du numérique, des cabinets de conseil en ressources humaines, des avocats et des gestionnaires de patrimoine. L'open space du Chartrons Business Center occupe le troisième et dernier étage, le plus lumineux, sur 700 m².</p>
+      <p>Livré en 2007, l'immeuble réunit sur quatre niveaux des entreprises du numérique, des cabinets de conseil en ressources humaines, des avocats et des gestionnaires de patrimoine. L'open space du Coworking Bordeaux Chartrons occupe le troisième et dernier étage, le plus lumineux, sur 700 m².</p>
       <ul class="liste-coches">
         <li>Parking couvert en sous-sol, local vélos, scooters et motos</li>
         <li>Ascenseur et accès adapté aux personnes à mobilité réduite</li>
@@ -499,7 +499,7 @@ page(slug="temoignages", nav="Témoignages",
      title="Avis des entreprises installées aux Chartrons, Bordeaux",
      description="Avis des indépendants et entreprises installés aux Chartrons à Bordeaux : lumière, cadre de vie, échanges entre métiers, salle de repos. Venez visiter.",
      h1="Ils travaillent aux Chartrons et en parlent",
-     chapo="Indépendants, fondateurs de start-up, dirigeants de PME : voici ce que les résidents du Chartrons Business Center retiennent de leur installation à Bordeaux.",
+     chapo="Indépendants, fondateurs de start-up, dirigeants de PME : voici ce que les résidents du Coworking Bordeaux Chartrons retiennent de leur installation à Bordeaux.",
      corps="""
 <section class="section">
   <div class="conteneur">
@@ -559,7 +559,7 @@ ARTICLES = [
 <h2>Les trois solutions en une phrase</h2>
 <p><strong>Le coworking</strong> est un poste dans un espace partagé entre professionnels de structures différentes, loué au mois. <strong>Le poste en open space pour équipe</strong> regroupe plusieurs postes d'une même entreprise dans un espace partagé, avec des services communs. <strong>Le bureau fermé</strong> est une pièce privative, louée en bail commercial ou dans un centre d'affaires.</p>
 <h2>Combien ça coûte à Bordeaux ?</h2>
-<p>Au Chartrons Business Center, <a href="{u:tarifs}">un poste équipé en open space</a> coûte 350 € HT par mois pour le premier poste et 300 € HT par mois pour chacun des suivants, charges, fibre et salles de réunion comprises. À titre de comparaison, un bail commercial classique suppose un loyer au mètre carré, auquel s'ajoutent les charges, l'énergie, le ménage, l'abonnement internet, le mobilier et un dépôt de garantie, pour un engagement de trois ans minimum.</p>
+<p>Au Coworking Bordeaux Chartrons, <a href="{u:tarifs}">un poste équipé en open space</a> coûte 350 € HT par mois pour le premier poste et 300 € HT par mois pour chacun des suivants, charges, fibre et salles de réunion comprises. À titre de comparaison, un bail commercial classique suppose un loyer au mètre carré, auquel s'ajoutent les charges, l'énergie, le ménage, l'abonnement internet, le mobilier et un dépôt de garantie, pour un engagement de trois ans minimum.</p>
 <div class="encadre"><p>Pour une équipe de quatre personnes, le coût mensuel d'un espace partagé aux Chartrons se calcule simplement : 350 € + 3 × 300 € = 1 250 € HT par mois, sans investissement de départ.</p></div>
 <h2>Quel profil pour quelle solution ?</h2>
 <h3>Vous êtes indépendant ou consultant</h3>
@@ -567,7 +567,7 @@ ARTICLES = [
 <h3>Vous lancez une start-up ou une petite agence</h3>
 <p>L'open space pour équipe permet d'ajouter un poste à chaque recrutement sans déménager. Les salles de réunion incluses évitent de louer une surface que l'on n'utilise que deux heures par semaine.</p>
 <h3>Vous avez besoin de confidentialité</h3>
-<p>Un cabinet qui reçoit des clients pour des entretiens sensibles ou une équipe qui passe sa journée au téléphone sera plus à l'aise avec un bureau fermé ou une organisation mixte : postes en open space et salle réservée pour les échanges confidentiels. Les salles de 2 à 6 personnes et les cabines d'appel du Chartrons Business Center servent souvent à cela.</p>
+<p>Un cabinet qui reçoit des clients pour des entretiens sensibles ou une équipe qui passe sa journée au téléphone sera plus à l'aise avec un bureau fermé ou une organisation mixte : postes en open space et salle réservée pour les échanges confidentiels. Les salles de 2 à 6 personnes et les cabines d'appel du Coworking Bordeaux Chartrons servent souvent à cela.</p>
 <h2>Les questions à se poser avant de choisir</h2>
 <ul>
   <li>Combien de personnes seront présentes au bureau en même temps, dans six mois ?</li>
@@ -597,10 +597,10 @@ ARTICLES = [
   <li>Des écoles de commerce, d'informatique et de design à proximité, sources de stagiaires et d'alternants</li>
 </ul>
 <h2>Une image de marque pour votre entreprise</h2>
-<p>Les Chartrons sont un quartier central et commerçant, entre les quais et le centre historique, loin des immeubles de bureaux standardisés. C'est l'une des raisons pour lesquelles des éditeurs de logiciels, des agences et des cabinets de conseil ont choisi le Chartrons Business Center, au 9 rue André Darbon, qui héberge aussi un incubateur éco-créatif.</p>
+<p>Les Chartrons sont un quartier central et commerçant, entre les quais et le centre historique, loin des immeubles de bureaux standardisés. C'est l'une des raisons pour lesquelles des éditeurs de logiciels, des agences et des cabinets de conseil ont choisi le Coworking Bordeaux Chartrons, au 9 rue André Darbon, qui héberge aussi un incubateur éco-créatif.</p>
 <h2>Les points de vigilance</h2>
 <p>Le stationnement en voirie est limité, comme partout dans le centre de Bordeaux : un parking couvert dans l'immeuble change la vie des collaborateurs qui viennent en voiture. Les loyers des bureaux fermés y sont plus élevés qu'en périphérie, ce qui plaide pour les formules partagées quand l'équipe est petite ou évolutive.</p>
-<div class="encadre"><p>Au Chartrons Business Center, la place de parking en garage couvert coûte 130 € HT par mois, et le local vélos et deux-roues est inclus.</p></div>
+<div class="encadre"><p>Au Coworking Bordeaux Chartrons, la place de parking en garage couvert coûte 130 € HT par mois, et le local vélos et deux-roues est inclus.</p></div>
 """),
  dict(slug="guide-prix-bureau-bordeaux", date="2026-10-27", temps="5 min",
       title="Combien coûte un bureau à Bordeaux ? Prix au poste, au m²",
@@ -609,7 +609,7 @@ ARTICLES = [
       chapo="Comparer un prix au poste et un prix au mètre carré est le premier piège quand on cherche des bureaux. Voici comment lire les offres, ce que cache un loyer, et un exemple de calcul pour une équipe de cinq personnes à Bordeaux.",
       corps="""
 <h2>Deux façons d'afficher un prix</h2>
-<p><strong>Le prix au poste</strong> est utilisé par les espaces de coworking et les centres d'affaires : un montant mensuel par personne, en général tout compris. Au Chartrons Business Center, il est de 350 € HT par mois pour le premier poste et de 300 € HT pour chaque poste supplémentaire.</p>
+<p><strong>Le prix au poste</strong> est utilisé par les espaces de coworking et les centres d'affaires : un montant mensuel par personne, en général tout compris. Au Coworking Bordeaux Chartrons, il est de 350 € HT par mois pour le premier poste et de 300 € HT pour chaque poste supplémentaire.</p>
 <p><strong>Le prix au mètre carré</strong> est utilisé pour les baux commerciaux : un loyer annuel hors taxes et hors charges par m², à multiplier par la surface louée. Il faut ensuite ajouter tout ce qui n'est pas dans le loyer.</p>
 <h2>Ce qu'un loyer au m² ne comprend pas</h2>
 <ul>
@@ -633,14 +633,14 @@ ARTICLES = [
       title="Louer une salle de réunion à Bordeaux : la check-list",
       description="Capacité, équipement, accès en tram, parking, pauses : les 8 points à vérifier avant de réserver une salle de réunion à Bordeaux. Check-list pratique.",
       h1="Louer une salle de réunion à Bordeaux : la check-list avant de réserver",
-      chapo="Capacité, équipement, accès en tram, horaires : une salle de réunion se choisit sur quelques critères concrets. Voici les huit points à vérifier avant de réserver, et ce que proposent les salles du Chartrons Business Center.",
+      chapo="Capacité, équipement, accès en tram, horaires : une salle de réunion se choisit sur quelques critères concrets. Voici les huit points à vérifier avant de réserver, et ce que proposent les salles du Coworking Bordeaux Chartrons.",
       corps="""
 <h2>1. La capacité réelle, selon la configuration</h2>
 <p>Une salle annoncée pour 20 personnes en mode conférence (rangées face à l'écran) n'en accueille que 10 à 12 autour d'une table. Précisez toujours le format : conférence, table en U, réunion autour d'une table. Aux Chartrons, la grande salle accueille une dizaine de personnes, trois salles de 4 à 6 personnes et deux salles de 2 à 4 personnes servent aux réunions plus courtes, et trois cabines aux appels en solo.</p>
 <h2>2. L'équipement de présentation</h2>
 <p>Un écran, une connexion sans fil ou un câble pour votre ordinateur, l'audioconférence pour les participants à distance, et une connexion fibre stable : ce sont les quatre indispensables. Vérifiez aussi la présence d'un paperboard ou d'un tableau blanc si vous animez un atelier.</p>
 <h2>3. L'accès pour vos participants</h2>
-<p>À Bordeaux, l'accès en tram est décisif : vos participants arrivent de la gare Saint-Jean, du centre ou de l'aéroport. Le Chartrons Business Center est desservi par le tram B (arrêt Chartrons), le tram C (arrêt Camille Godard) et les bus 4 et 15. Pour ceux qui viennent en voiture, demandez s'il existe un parking dans l'immeuble.</p>
+<p>À Bordeaux, l'accès en tram est décisif : vos participants arrivent de la gare Saint-Jean, du centre ou de l'aéroport. Le Coworking Bordeaux Chartrons est desservi par le tram B (arrêt Chartrons), le tram C (arrêt Camille Godard) et les bus 4 et 15. Pour ceux qui viennent en voiture, demandez s'il existe un parking dans l'immeuble.</p>
 <h2>4. L'accessibilité PMR</h2>
 <p>Ascenseur, largeur des portes, sanitaires adaptés : posez la question avant de réserver, surtout pour une formation ouverte au public. L'immeuble des Chartrons dispose d'un ascenseur jusqu'au troisième étage.</p>
 <h2>5. La lumière et le confort</h2>
@@ -648,9 +648,9 @@ ARTICLES = [
 <h2>6. Les pauses et le déjeuner</h2>
 <p>Thé, café, et un espace où sortir de la salle font la différence sur une journée complète. Aux Chartrons, la salle de vie est à disposition et les restaurants de la rue Notre-Dame et des quais sont à quelques minutes à pied.</p>
 <h2>7. La durée et la souplesse de réservation</h2>
-<p>Demi-journée, journée, soirée : vérifiez les créneaux proposés et la possibilité de prolonger si la réunion déborde. Les résidents du Chartrons Business Center réservent toutes les salles en ligne, sans frais.</p>
+<p>Demi-journée, journée, soirée : vérifiez les créneaux proposés et la possibilité de prolonger si la réunion déborde. Les résidents du Coworking Bordeaux Chartrons réservent toutes les salles en ligne, sans frais.</p>
 <h2>8. Le prix, tout compris ?</h2>
-<p>Comparez des devis qui incluent la même chose : équipement, Wi-Fi, boissons, accueil. Au Chartrons Business Center, toutes les salles, grande salle comprise, sont incluses dans le loyer des résidents ; pour une entreprise extérieure, un devis est envoyé dans la journée.</p>
+<p>Comparez des devis qui incluent la même chose : équipement, Wi-Fi, boissons, accueil. Au Coworking Bordeaux Chartrons, toutes les salles, grande salle comprise, sont incluses dans le loyer des résidents ; pour une entreprise extérieure, un devis est envoyé dans la journée.</p>
 <div class="encadre"><p>Pour réserver : appelez le """ + TEL + """ ou utilisez le <a href="{u:contact}?besoin=salle">formulaire de contact</a> en précisant la date, la durée, le nombre de participants et le format souhaité.</p></div>
 """),
  dict(slug="guide-domiciliation-entreprise-bordeaux", date="2026-10-27", temps="5 min",
@@ -659,7 +659,7 @@ ARTICLES = [
       h1="Domicilier son entreprise à Bordeaux : adresse, bureau ou siège ?",
       chapo="Le siège social d'une entreprise doit être une adresse réelle. À Bordeaux, trois options s'offrent au créateur : son domicile, une société de domiciliation ou un espace de bureaux. Voici comment les comparer.",
       corps="""
-<p class="encadre"><strong>À savoir avant de lire :</strong> au Chartrons Business Center, la domiciliation est proposée aux résidents qui louent un poste, pas en adresse seule. Cochez la case prévue dans le <a href="{u:contact}?besoin=coworking">formulaire de demande</a>.</p>
+<p class="encadre"><strong>À savoir avant de lire :</strong> au Coworking Bordeaux Chartrons, la domiciliation est proposée aux résidents qui louent un poste, pas en adresse seule. Cochez la case prévue dans le <a href="{u:contact}?besoin=coworking">formulaire de demande</a>.</p>
 <h2>Ce que dit la règle</h2>
 <p>Toute société doit déclarer un siège social, qui figure sur le Kbis, les factures et les contrats. Cette adresse détermine le greffe compétent et le lieu de réception des courriers officiels. Elle doit correspondre à un lieu où l'entreprise a le droit de s'installer : un domicile sous conditions, un local loué ou un contrat de domiciliation.</p>
 <h2>Option 1 : domicilier chez soi</h2>
@@ -667,7 +667,7 @@ ARTICLES = [
 <h2>Option 2 : une société de domiciliation</h2>
 <p>Une adresse commerciale et la réception du courrier, sans bureau. L'avantage est le prix ; la limite est l'absence de lieu de travail et de salle pour recevoir. Le contrat de domiciliation et l'agrément préfectoral du domiciliataire sont demandés par le greffe.</p>
 <h2>Option 3 : louer un poste et domicilier dans ses bureaux</h2>
-<p>En louant <a href="{u:location-bureaux-bordeaux}">un poste dans un espace de bureaux</a>, l'entreprise dispose d'une adresse, d'un lieu de travail et de salles de réunion, et peut, sous conditions, y fixer son siège social. Au Chartrons Business Center, la domiciliation du siège peut être étudiée pour les résidents qui louent un poste : parlez-en lors de la visite pour connaître les conditions et les justificatifs à fournir.</p>
+<p>En louant <a href="{u:location-bureaux-bordeaux}">un poste dans un espace de bureaux</a>, l'entreprise dispose d'une adresse, d'un lieu de travail et de salles de réunion, et peut, sous conditions, y fixer son siège social. Au Coworking Bordeaux Chartrons, la domiciliation du siège peut être étudiée pour les résidents qui louent un poste : parlez-en lors de la visite pour connaître les conditions et les justificatifs à fournir.</p>
 <h2>Les justificatifs habituellement demandés</h2>
 <ul>
   <li>Le contrat de location ou de domiciliation au nom de la société</li>
@@ -689,7 +689,7 @@ ARTICLES = [
 <h2>Fixer des jours d'équipe</h2>
 <p>Le bureau hybride sert d'abord à se voir. Décidez d'un ou deux jours où toute l'équipe est sur place, et réservez ces jours aux réunions, aux ateliers et aux arrivées de nouveaux collaborateurs. Les autres jours, le bureau devient un lieu de concentration pour ceux qui ne peuvent pas travailler chez eux.</p>
 <h2>Prévoir les salles plutôt que les mètres carrés</h2>
-<p>En mode hybride, les réunions mélangent présents et distants. Une salle équipée pour l'audioconférence et la présentation vaut plus que des mètres carrés d'open space en plus. Au Chartrons Business Center, les six salles et les trois cabines sont incluses pour les résidents : cabines pour les appels, salles de 2 à 6 personnes pour les points d'équipe et une grande salle d'une dizaine de places pour les journées d'équipe.</p>
+<p>En mode hybride, les réunions mélangent présents et distants. Une salle équipée pour l'audioconférence et la présentation vaut plus que des mètres carrés d'open space en plus. Au Coworking Bordeaux Chartrons, les six salles et les trois cabines sont incluses pour les résidents : cabines pour les appels, salles de 2 à 6 personnes pour les points d'équipe et une grande salle d'une dizaine de places pour les journées d'équipe.</p>
 <h2>Pourquoi l'espace partagé convient à l'hybride</h2>
 <ul>
   <li>Vous louez le nombre de postes du jour de pointe, pas un local dimensionné pour tout le monde</li>
@@ -710,7 +710,7 @@ for _a in ARTICLES:
 
 # ----- Contact
 page(slug="contact", nav="Contact",
-     title="Contact et visite | Chartrons Business Center, Bordeaux",
+     title="Contact et visite | Coworking Bordeaux Chartrons, Bordeaux",
      description="Demandez une visite ou un devis pour un bureau, un poste de coworking ou une salle de réunion aux Chartrons, Bordeaux. Réponse dans la journée.",
      h1="Contact : demander une visite ou un devis",
      chapo="Appelez-nous, ou laissez vos coordonnées et le nombre de postes souhaité : nous vous rappelons pour fixer une visite ou vous envoyer un devis. " + PROMESSE,
@@ -772,8 +772,8 @@ page(slug="contact", nav="Contact",
 
 # ----- Pages légales
 page(slug="merci", nav=None, noindex=True,
-     title="Demande envoyée | Chartrons Business Center",
-     description="Votre demande a bien été envoyée à l'équipe du Chartrons Business Center. Réponse dans la journée ouvrée.", compact=True,
+     title="Demande envoyée | Coworking Bordeaux Chartrons",
+     description="Votre demande a bien été envoyée à l'équipe du Coworking Bordeaux Chartrons. Réponse dans la journée ouvrée.", compact=True,
      h1="Merci, votre demande est envoyée", chapo=PROMESSE + " Pour une réponse immédiate, appelez-nous au " + TEL + ".",
      corps="""
 <section class="section"><div class="conteneur">
@@ -788,7 +788,7 @@ page(slug="merci", nav=None, noindex=True,
 """)
 
 page(slug="mentions-legales", nav=None, compact=True,
-     title="Mentions légales | Chartrons Business Center",
+     title="Mentions légales | Coworking Bordeaux Chartrons",
      description="Mentions légales du site location-bureau-bordeaux.fr : éditeur Shared Values, siège à Bordeaux, directeur de la publication et hébergeur du site.",
      h1="Mentions légales", chapo="",
      corps="""
@@ -810,7 +810,7 @@ page(slug="mentions-legales", nav=None, compact=True,
 </div></div></section>
 """)
 page(slug="politique-de-confidentialite", nav=None, compact=True,
-     title="Politique de confidentialité | Chartrons Business Center",
+     title="Politique de confidentialité | Coworking Bordeaux Chartrons",
      description="Données collectées par le formulaire de contact, durée de conservation, destinataires, cookies et droits RGPD sur le site location-bureau-bordeaux.fr.",
      h1="Politique de confidentialité", chapo="",
      corps="""
@@ -823,7 +823,7 @@ page(slug="politique-de-confidentialite", nav=None, compact=True,
 <h2>Durée de conservation</h2>
 <p>Les demandes de contact sont conservées au maximum trois ans à compter du dernier échange, puis supprimées.</p>
 <h2>Destinataires</h2>
-<p>Vos données sont traitées par l'équipe du Chartrons Business Center. Elles ne sont ni vendues ni cédées à des tiers. Le formulaire est transmis à un outil d'envoi hébergé en France et administré par notre prestataire technique, qui agit comme sous-traitant ; votre demande nous parvient ensuite par e-mail. Les pages du site sont hébergées par OVH (France). Aucune donnée du formulaire n'est transférée hors de l'Union européenne.</p>
+<p>Vos données sont traitées par l'équipe du Coworking Bordeaux Chartrons. Elles ne sont ni vendues ni cédées à des tiers. Le formulaire est transmis à un outil d'envoi hébergé en France et administré par notre prestataire technique, qui agit comme sous-traitant ; votre demande nous parvient ensuite par e-mail. Les pages du site sont hébergées par OVH (France). Aucune donnée du formulaire n'est transférée hors de l'Union européenne.</p>
 <h2>Vos droits</h2>
 <p>Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité de vos données. Pour l'exercer, écrivez à <a href="mailto:{email}">{email}</a>. Vous pouvez aussi saisir la CNIL (cnil.fr) si vous estimez que vos droits ne sont pas respectés.</p>
 <h2 id="cookies">Cookies et contenus tiers</h2>
@@ -832,7 +832,7 @@ page(slug="politique-de-confidentialite", nav=None, compact=True,
 </div></div></section>
 """)
 page(slug="plan-du-site", nav=None, compact=True,
-     title="Plan du site | Chartrons Business Center",
+     title="Plan du site | Coworking Bordeaux Chartrons",
      description="Toutes les pages du site location-bureau-bordeaux.fr : bureaux, coworking, salles de réunion, services, tarifs, lieu, témoignages, FAQ, guide et contact.",
      h1="Plan du site", chapo="",
      corps="""<section class="section"><div class="conteneur"><div class="prose">{plan}</div></div></section>""")
