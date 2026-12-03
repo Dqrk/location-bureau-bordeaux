@@ -74,6 +74,8 @@ def photo(cle, alt, prioritaire=False, sizes="(max-width: 860px) 100vw, (max-wid
     return f'<picture><source type="image/avif" srcset="{p}-600.avif 600w, {p}-800.avif 800w, {p}-1000.avif 1000w, {p}-1200.avif 1200w" sizes="{sizes}">{img}</picture>'
 
 def avif(cle, largeur=1200):
+    if os.environ.get("SANS_AVIF"):  # aperçu sur un hébergeur qui ne sert pas l'AVIF
+        return False
     return os.path.exists(os.path.join(SRC, "src", "img", "photos", f"{cle}-{largeur}.avif"))
 
 ICONES = {
