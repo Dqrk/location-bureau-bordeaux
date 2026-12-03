@@ -14,7 +14,7 @@ def empreinte(t): return base64.b64encode(hashlib.sha256(t.encode()).digest()).d
 SCRIPT = open(os.path.join(SRC, "src", "js", "site.js"), encoding="utf-8").read().strip()
 
 # ---------------------------------------------------------------- garde-fous
-JETONS = re.compile(r"\{(?:u|v|faq|photo|temoignages|slider):[^}]*\}|\{(?:logos|articles|plan|plan_acces|promesse|cta|cta_interne|formto|tel|tel_intl|email|nom|adresse|cp|ville|date_fr)\}")
+JETONS = re.compile(r"\{(?:u|v|faq|photo|temoignages|slider):[^}]*\}|\{(?:logos|articles|plan|plan_acces|promesse|fiche_google|horaires|cta|cta_interne|formto|tel|tel_intl|email|nom|adresse|cp|ville|date_fr)\}")
 def controler(dist):
     """Arrête le build si une page contient un jeton non remplacé, un « [à compléter] », un lien interne vers une page absente
     ou une balise title / description hors des longueurs utiles."""
@@ -220,7 +220,7 @@ def rendre(mode):
         corps = corps.replace("{logos}", "".join(f"<li>{l}</li>" for l in LOGOS))
         corps = corps.replace("{articles}", articles_html).replace("{plan}", plan_html).replace("{cta}", cta_page).replace("{cta_interne}", cta_interne)
         for k, v in ICONES.items(): corps = corps.replace("{" + k + "}", v).replace("{" + k + "_ico}", v)
-        corps = corps.replace("{formto}", FORMTO_ENDPOINT).replace("{promesse}", PROMESSE).replace("{plan_acces}", PLAN_ACCES).replace("{tel}", TEL).replace("{tel_intl}", TEL_INTL).replace("{email}", EMAIL).replace("{nom}", NOM).replace("{adresse}", ADRESSE).replace("{cp}", CP).replace("{ville}", VILLE).replace("{date_fr}", date_fr(DATE_MAJ))
+        corps = corps.replace("{formto}", FORMTO_ENDPOINT).replace("{promesse}", PROMESSE).replace("{fiche_google}", FICHE_GOOGLE).replace("{horaires}", HORAIRES).replace("{plan_acces}", PLAN_ACCES).replace("{tel}", TEL).replace("{tel_intl}", TEL_INTL).replace("{email}", EMAIL).replace("{nom}", NOM).replace("{adresse}", ADRESSE).replace("{cp}", CP).replace("{ville}", VILLE).replace("{date_fr}", date_fr(DATE_MAJ))
 
         # Empreinte du contenu propre à la page (hors chemins d'images) : sert aux dates de modification
         empreinte_contenu = hashlib.sha256((p["h1"] + (p.get("chapo") or "") + re.sub(r'(?:/)?assets/[^"\s]*', "", corps)).encode()).hexdigest()[:16]
@@ -320,9 +320,10 @@ def rendre(mode):
       <dl>
         <dt>Téléphone</dt><dd><a href="tel:{TEL_INTL}">{TEL}</a></dd>
         <dt>E-mail</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd>
-        <dt>Visites</dt><dd>du lundi au vendredi, sur rendez-vous</dd>
+        <dt>Accueil</dt><dd>{HORAIRES}</dd>
+        <dt>Visites</dt><dd>sur rendez-vous</dd>
       </dl>
-      <p class="liens"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=9+rue+Andr%C3%A9+Darbon+33300+Bordeaux" target="_blank" rel="noopener">Itinéraire sur Google Maps</a><a href="{u("chartrons-business-center")}#acces">Accès en tram, bus et voiture</a></p>
+      <p class="liens"><a href="https://www.google.com/maps/dir/?api=1&amp;destination=9+rue+Andr%C3%A9+Darbon+33300+Bordeaux" target="_blank" rel="noopener">Itinéraire sur Google Maps</a><a href="{FICHE_GOOGLE}" target="_blank" rel="noopener">Avis sur Google</a><a href="{u("chartrons-business-center")}#acces">Accès en tram, bus et voiture</a></p>
     </section>
     <nav class="pied-nav" aria-label="Pied de page">
     <div><p class="titre-pied">Nos espaces</p><ul><li><a href="{u("location-bureaux-bordeaux")}">Bureaux équipés</a></li><li><a href="{u("coworking-bordeaux-chartrons")}">Coworking</a></li><li><a href="{u("salles-de-reunion-bordeaux")}">Salles de réunion</a></li><li><a href="{u("tarifs")}">Tarifs</a></li></ul></div>

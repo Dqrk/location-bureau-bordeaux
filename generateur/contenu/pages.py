@@ -13,7 +13,10 @@ def jsonld_org(abs_url):
     return {
         "@context": "https://schema.org",
         "@type": "CoworkingSpace",
-        "hasMap": "https://www.google.com/maps/search/?api=1&query=9+rue+Andr%C3%A9+Darbon+33300+Bordeaux",
+        "hasMap": FICHE_GOOGLE,
+        "sameAs": [FICHE_GOOGLE],
+        "geo": {"@type": "GeoCoordinates", "latitude": GPS[0], "longitude": GPS[1]},
+        "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:30", "closes": "18:00"}],
         "@id": DOMAINE + "/#organisation",
         "name": NOM,
         "alternateName": "Chartrons Business Center",
@@ -505,6 +508,7 @@ page(slug="temoignages", nav="Témoignages",
   <div class="conteneur">
     <h2 class="visually-hidden">Les témoignages</h2>
     {temoignages_page}
+    <p class="suite-section"><a class="lien-fleche" href="{fiche_google}" target="_blank" rel="noopener">Lire les avis des résidents sur Google</a></p>
   </div>
 </section>
 <section class="section section-gris">

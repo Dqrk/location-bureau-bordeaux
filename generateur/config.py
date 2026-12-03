@@ -13,6 +13,11 @@ FORMTO_ENDPOINT = "https://forms.kaizen-agency.fr/f/location-bureau-bordeaux"
 ADRESSE = "9 rue André Darbon"
 CP = "33300"
 VILLE = "Bordeaux"
+# Accueil, position et fiche Google (données structurées, pied de page)
+HORAIRES = "du lundi au vendredi, de 8 h 30 à 18 h"
+GPS = (44.8548305, -0.5677982)
+FICHE_GOOGLE = "https://www.google.com/maps/place/?q=place_id:ChIJQTSRC3woVQ0RQzSFg8G_82o"
+
 # Une seule promesse de délai, reprise partout (UX-07)
 PROMESSE = "Réponse dans la journée ouvrée, par téléphone ou par e-mail."
 DATE_MAJ = "2026-12-01"
